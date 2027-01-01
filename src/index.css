@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --starlight: #F2E199;
+    --blue-skies: #6FB8E6;
+    --crescent-moon: #ECB44D;
+    --city-night: #1B3A68;
+    --darkest-blue: #191939;
+    --paper-cream: #FDFBF2;
+    --paper-warm: #FAF4E1;
+  }
+
+  body {
+    font-family: 'Open Sauce One', 'Open Sauce Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #FAF4E1;
+    color: #191939;
+    margin: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-artsy {
+    font-family: 'Fraunces', 'Open Sauce One', Georgia, serif;
+  }
+
+  .font-hand {
+    font-family: 'Patrick Hand', cursive, sans-serif;
+  }
+}
+
+/* Artsy flat stationery patterns (no gradients) */
+.bg-artsy-paper {
+  background-color: #FAF4E1;
+  background-image: radial-gradient(rgba(27, 58, 104, 0.1) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+}
+
+.bg-lined-paper {
+  background-color: #FDFBF2;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    rgba(111, 184, 230, 0.35) 27px,
+    rgba(111, 184, 230, 0.35) 28px
+  );
+  line-height: 28px;
+}
+
+/* 5 Envelope Motifs (flat & patterned, no gradients) */
+.motif-blue-gingham {
+  background-color: #FDFBF2;
+  background-image:
+    linear-gradient(90deg, rgba(111, 184, 230, 0.28) 50%, transparent 50%),
+    linear-gradient(rgba(111, 184, 230, 0.28) 50%, transparent 50%);
+  background-size: 24px 24px;
+}
+
+.motif-starlight-stripes {
+  background-color: #FDFBF2;
+  background-image: repeating-linear-gradient(
+    90deg,
+    #F2E199 0px,
+    #F2E199 12px,
+    #FDFBF2 12px,
+    #FDFBF2 24px
+  );
+}
+
+.motif-midnight-stars {
+  background-color: #1B3A68;
+  background-image:
+    radial-gradient(#F2E199 1.8px, transparent 1.8px),
+    radial-gradient(#6FB8E6 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+.motif-crescent-polka {
+  background-color: #F2E199;
+  background-image:
+    radial-gradient(#ECB44D 3.5px, transparent 3.5px),
+    radial-gradient(#FDFBF2 2.5px, transparent 2.5px);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+.motif-cream-sketch {
+  background-color: #FDFBF2;
+  background-image: radial-gradient(rgba(27, 58, 104, 0.14) 1.3px, transparent 1.3px);
+  background-size: 14px 14px;
+}
+
+/* 3D Flip helpers for interactive envelope */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Flat artsy range slider */
+input[type='range'].mood-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 12px;
+  border-radius: 999px;
+  outline: none;
+  border: 2px solid #1B3A68;
+}
+
+input[type='range'].mood-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #F2E199;
+  border: 2.5px solid #191939;
+  box-shadow: 0 2px 0 #191939;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].mood-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type='range'].mood-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #F2E199;
+  border: 2.5px solid #191939;
+  box-shadow: 0 2px 0 #191939;
+  cursor: pointer;
+}

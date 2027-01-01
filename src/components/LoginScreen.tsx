@@ -77,10 +77,12 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
         },
       });
       googleBtnRef.current.innerHTML = '';
+      const containerWidth = googleBtnRef.current.parentElement?.clientWidth || 300;
+      const btnWidth = Math.min(380, Math.max(220, Math.floor(containerWidth)));
       window.google.accounts.id.renderButton(googleBtnRef.current, {
         theme: 'outline',
         size: 'large',
-        width: 380,
+        width: btnWidth,
         text: 'continue_with',
         shape: 'pill',
       });

@@ -175,21 +175,21 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
             const val = draftScores[item.key];
             return (
               <div key={item.key} className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={item.iconSrc}
                       alt={item.label}
                       className="w-10 h-10 object-contain shrink-0"
                     />
-                    <div>
+                    <div className="min-w-0">
                       <span className="text-sm font-bold text-[#2F3E56]">
                         {item.label}
                       </span>
-                      <p className="text-[11px] text-[#546E91]">{item.subtitle}</p>
+                      <p className="text-[11px] text-[#546E91] leading-snug">{item.subtitle}</p>
                     </div>
                   </div>
-                  <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full shadow-2xs ${item.badgeBg}`}>
+                  <span className={`shrink-0 whitespace-nowrap text-xs font-extrabold px-2.5 py-1 rounded-full shadow-2xs ${item.badgeBg}`}>
                     {val} / 10
                   </span>
                 </div>

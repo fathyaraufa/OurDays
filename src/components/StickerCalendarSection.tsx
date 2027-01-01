@@ -189,19 +189,32 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2.5">
-              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
-                Trust: {selectedEntry.scores.trust}/10
-              </div>
-              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
-                Jealous: {selectedEntry.scores.jealous}/10
-              </div>
-              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
-                Love: {selectedEntry.scores.love}/10
-              </div>
-              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
-                Hope: {selectedEntry.scores.hope}/10
-              </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(
+                [
+                  { key: 'trust', label: 'Trust' },
+                  { key: 'jealous', label: 'Jealous' },
+                  { key: 'love', label: 'Love' },
+                  { key: 'hope', label: 'Hope' },
+                ] as const
+              ).map((item) => {
+                const reason = selectedEntry.reasons?.[item.key];
+                return (
+                  <div
+                    key={item.key}
+                    className="bg-[#FFFDF8] shadow-xs rounded-2xl px-3.5 py-2.5 text-xs text-[#2F3E56]"
+                  >
+                    <div className="font-bold">
+                      {item.label}: {selectedEntry.scores[item.key]}/10
+                    </div>
+                    {reason && (
+                      <p className="text-[11px] text-[#546E91] mt-1 leading-snug">
+                        "{reason}"
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         ) : (

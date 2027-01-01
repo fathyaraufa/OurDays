@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send } from 'lucide-react';
-import { MoodScores, PartnerProfile, SentMoodEntry } from '../types';
+import { MoodReasons, MoodScores, PartnerProfile, SentMoodEntry } from '../types';
 import { computeStickerForMood, MoodSticker, STICKER_META } from './Stickers';
 
 interface MoodSectionProps {
   partner: PartnerProfile;
   partnerLatestMood?: SentMoodEntry;
   draftScores: MoodScores;
+  draftReasons: MoodReasons;
   onChangeDraftScores: (next: MoodScores) => void;
+  onChangeDraftReasons: (next: MoodReasons) => void;
   onSendMood: () => void;
   justSentMood: boolean;
 }
@@ -74,7 +76,9 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
   partner,
   partnerLatestMood,
   draftScores,
+  draftReasons,
   onChangeDraftScores,
+  onChangeDraftReasons,
   onSendMood,
   justSentMood,
 }) => {
@@ -141,6 +145,12 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
                       style={{ width: `${val * 10}%` }}
                     />
                   </div>
+                  {partnerLatestMood.reasons?.[item.key] && (
+                    <p className="mt-2 text-[11px] text-[#465C7B] bg-[#FAF4E3]/70 rounded-xl px-2.5 py-1.5 leading-snug">
+                      <span className="font-bold text-[#2F3E56]">Alasan:</span>{' '}
+                      {partnerLatestMood.reasons[item.key]}
+                    </p>
+                  )}
                 </div>
               );
             })}
@@ -229,6 +239,19 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
                   }}
                   className="w-full mood-slider"
                 />
+                <input
+                  type="text"
+                  maxLength={120}
+                  value={draftReasons[item.key] || ''}
+                  onChange={(e) =>
+                    onChangeDraftReasons({
+                      ...draftReasons,
+                      [item.key]: e.target.value,
+                    })
+                  }
+                  placeholder={`Alasan ${item.label.toLowerCase()} (opsional)...`}
+                  className="w-full px-3 py-2 rounded-xl bg-[#FAF6EA]/70 shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-xs text-[#2F3E56] placeholder:text-[#8E9DAE]"
+                />
               </div>
             );
           })}
@@ -237,10 +260,16 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
         <button
           type="button"
           onClick={onSendMood}
-          className="mt-6 w-full py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center gap-2 cursor-pointer"
+          className="mt-6 w-full px-4 py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center cursor-pointer"
         >
-          <Send className="w-4 h-4" />
-          {justSentMood ? `Terkirim ke ${partner.nickname}!` : `Kirim Perasaan ke ${partner.nickname}`}
+          <span className="inline-flex items-center justify-center gap-2 max-w-full">
+            <Send className="w-4 h-4 shrink-0" />
+            <span className="truncate">
+              {justSentMood
+                ? `Terkirim ke ${partner.nickname}!`
+                : `Kirim ke ${partner.nickname}`}
+            </span>
+          </span>
         </button>
       </div>
     </div>

@@ -297,10 +297,12 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
               <button
                 type="submit"
                 disabled={!draftBody.trim()}
-                className="w-full py-3 rounded-2xl bg-[#CFE4F7] hover:bg-[#B8D7F4] text-[#2F3E56] font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(90,123,166,0.22)] disabled:opacity-50 cursor-pointer"
+                className="w-full px-4 py-3 rounded-2xl bg-[#CFE4F7] hover:bg-[#B8D7F4] text-[#2F3E56] font-bold text-sm flex items-center justify-center shadow-[0_4px_12px_rgba(90,123,166,0.22)] disabled:opacity-50 cursor-pointer"
               >
-                <Send className="w-4 h-4" />
-                Kirim Amplop ke {partner.nickname}
+                <span className="inline-flex items-center justify-center gap-2 max-w-full">
+                  <Send className="w-4 h-4 shrink-0" />
+                  <span className="truncate">Kirim Amplop ke {partner.nickname}</span>
+                </span>
               </button>
             </div>
           </motion.form>
@@ -506,7 +508,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                       </div>
 
                       <div className="pt-4 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFFDF8] shadow-xs text-[#2F3E56]">
+                        <span className="whitespace-nowrap shrink-0 text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFFDF8] shadow-xs text-[#2F3E56]">
                           {formatLetterDate(activeLetter.sentAt)}
                         </span>
                         <button
@@ -514,10 +516,8 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                           onClick={handleFlipToggle}
                           className="px-4 py-2.5 rounded-2xl bg-[#FCE89D] hover:bg-[#F7D76B] text-[#2F3E56] font-bold text-xs flex items-center gap-1.5 shadow-[0_3px_10px_rgba(223,190,92,0.35)] cursor-pointer transition"
                         >
-                          <RotateCw className="w-3.5 h-3.5" />
-                          {activeLetter.reply
-                            ? 'Balik & Lihat Balasan'
-                            : 'Balik Amplop untuk Balas'}
+                          <RotateCw className="w-3.5 h-3.5 shrink-0" />
+                          <span>Balik untuk Melihat Balasan</span>
                         </button>
                       </div>
                     </motion.div>

@@ -51,6 +51,7 @@ export function App() {
 
   const [draft, setDraft] = useState<PrivateDraft>({
     scores: { trust: 8, jealous: 2, love: 9, hope: 8 },
+    reasons: {},
     needText: '',
     letterTitle: '',
     letterBody: '',
@@ -262,6 +263,7 @@ export function App() {
       senderId: currentUser.id,
       dateKey: formatDateKey(new Date()),
       scores: { ...draft.scores },
+      reasons: { ...draft.reasons },
       stickerId: computeStickerForMood(draft.scores),
     });
     await refreshWorkspace();
@@ -435,7 +437,9 @@ export function App() {
             partner={effectivePartner}
             partnerLatestMood={partnerLatestMood}
             draftScores={draft.scores}
+            draftReasons={draft.reasons}
             onChangeDraftScores={(scores) => updateDraft({ ...draft, scores })}
+            onChangeDraftReasons={(reasons) => updateDraft({ ...draft, reasons })}
             onSendMood={handleSendMood}
             justSentMood={justSentMood}
           />

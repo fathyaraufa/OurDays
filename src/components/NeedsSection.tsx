@@ -62,16 +62,16 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
         <button
           type="button"
           onClick={() => setSubTab('inbox')}
-          className={`relative py-3 px-4 rounded-2xl font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ${
+          className={`relative py-3 px-3 rounded-2xl font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 min-w-0 ${
             subTab === 'inbox'
               ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_4px_12px_rgba(90,123,166,0.22)]'
               : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)] hover:bg-[#CFE4F7]/40'
           }`}
         >
-          <span>Dari {partner.nickname}</span>
+          <span className="truncate">Dari {partner.nickname}</span>
           {hasUnreadNeed && (
             <span
-              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE38A] shadow-xs text-[#2F3E56] animate-bounce"
+              className="shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE38A] shadow-xs text-[#2F3E56] animate-bounce"
               title="Ada pesan baru belum dibaca"
             >
               <Star className="w-3.5 h-3.5 fill-[#2F3E56]" />
@@ -117,10 +117,14 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
             type="button"
             disabled={!draftNeedText.trim()}
             onClick={onSendNeed}
-            className="w-full py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full px-4 py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center cursor-pointer"
           >
-            <Send className="w-4 h-4" />
-            {justSentNeed ? `Terkirim ke ${partner.nickname}!` : `Kirim ke ${partner.nickname}`}
+            <span className="inline-flex items-center justify-center gap-2 max-w-full">
+              <Send className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                {justSentNeed ? `Terkirim ke ${partner.nickname}!` : `Kirim ke ${partner.nickname}`}
+              </span>
+            </span>
           </button>
         </motion.div>
       )}

@@ -40,12 +40,15 @@ export interface MoodScores {
   hope: number; // 1-10
 }
 
+export type MoodReasons = Partial<Record<keyof MoodScores, string>>;
+
 export interface SentMoodEntry {
   id: string;
   senderId: string;
   dateKey: string; // YYYY-MM-DD
   sentAt: string; // ISO string
   scores: MoodScores;
+  reasons?: MoodReasons;
   stickerId: StickerId;
 }
 
@@ -79,6 +82,7 @@ export interface LetterEnvelope {
 
 export interface PrivateDraft {
   scores: MoodScores;
+  reasons: MoodReasons;
   needText: string;
   letterTitle: string;
   letterBody: string;

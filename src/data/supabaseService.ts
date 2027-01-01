@@ -3,6 +3,7 @@ import {
   CoupleRoom,
   EnvelopeMotif,
   LetterEnvelope,
+  MoodReasons,
   MoodScores,
   PartnerProfile,
   PrivateDraft,
@@ -22,6 +23,7 @@ export function formatDateKey(date: Date): string {
 export function getPrivateDraft(userId: string): PrivateDraft {
   const fallback: PrivateDraft = {
     scores: { trust: 8, jealous: 2, love: 9, hope: 8 },
+    reasons: {},
     needText: '',
     letterTitle: '',
     letterBody: '',
@@ -29,7 +31,12 @@ export function getPrivateDraft(userId: string): PrivateDraft {
   try {
     const raw = localStorage.getItem(`ourdays_draft_${userId}`);
     if (!raw) return fallback;
-    return { ...fallback, ...JSON.parse(raw) };
+    const parsed = JSON.parse(raw);
+    return {
+      ...fallback,
+      ...parsed,
+      reasons: { ...fallback.reasons, ...(parsed?.reasons || {}) },
+    };
   } catch {
     return fallback;
   }
@@ -181,14 +188,23 @@ export async function loadWorkspaceForUser(userId: string): Promise<LoadedWorksp
       }
     : null;
 
-  const moods: SentMoodEntry[] = (moodsRes.data || []).map((m) => ({
-    id: m.id,
-    senderId: m.sender_id,
-    dateKey: m.date_key,
-    sentAt: m.sent_at,
-    scores: m.scores as MoodScores,
-    stickerId: m.sticker_id as StickerId,
-  }));
+  const moods: SentMoodEntry[] = (moodsRes.data || []).map((m) => {
+    const rawScores = (m.scores || {}) as MoodScores & { reasons?: MoodReasons };
+    return {
+      id: m.id,
+      senderId: m.sender_id,
+      dateKey: m.date_key,
+      sentAt: m.sent_at,
+      scores: {
+        trust: rawScores.trust ?? 5,
+        jealous: rawScores.jealous ?? 5,
+        love: rawScores.love ?? 5,
+        hope: rawScores.hope ?? 5,
+      },
+      reasons: rawScores.reasons || {},
+      stickerId: m.sticker_id as StickerId,
+    };
+  });
 
   const needs: SentNeedEntry[] = (needsRes.data || []).map((n) => ({
     id: n.id,
@@ -266,13 +282,25 @@ export async function sendMoodEntry(params: {
   senderId: string;
   dateKey: string;
   scores: MoodScores;
+  reasons?: MoodReasons;
   stickerId: StickerId;
 }) {
+  const cleanedReasons: MoodReasons = {};
+  if (params.reasons) {
+    (['trust', 'jealous', 'love', 'hope'] as (keyof MoodScores)[]).forEach((k) => {
+      const val = params.reasons?.[k]?.trim();
+      if (val) cleanedReasons[k] = val;
+    });
+  }
+
   await supabase.from('moods').insert({
     couple_id: params.coupleId,
     sender_id: params.senderId,
     date_key: params.dateKey,
-    scores: params.scores,
+    scores: {
+      ...params.scores,
+      ...(Object.keys(cleanedReasons).length > 0 ? { reasons: cleanedReasons } : {}),
+    },
     sticker_id: params.stickerId,
   });
 }

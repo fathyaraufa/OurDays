@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { formatDateKey } from '../data/store';
+import { formatDateKey } from '../data/supabaseService';
 import { PartnerProfile, SentMoodEntry } from '../types';
 import { MoodSticker, STICKER_META } from './Stickers';
 

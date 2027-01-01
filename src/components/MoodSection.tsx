@@ -85,6 +85,9 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
   const [showStickerTip, setShowStickerTip] = useState(false);
   const previewSticker = computeStickerForMood(draftScores);
   const previewMeta = STICKER_META[previewSticker];
+  const allReasonsFilled = (['trust', 'jealous', 'love', 'hope'] as (keyof MoodScores)[]).every(
+    (k) => (draftReasons[k] || '').trim().length > 0
+  );
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
@@ -249,7 +252,8 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
                       [item.key]: e.target.value,
                     })
                   }
-                  placeholder={`Alasan ${item.label.toLowerCase()} (opsional)...`}
+                  placeholder={`Tulis alasan ${item.label.toLowerCase()} (wajib diisi)...`}
+                  required
                   className="w-full px-3 py-2 rounded-xl bg-[#FAF6EA]/70 shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-xs text-[#2F3E56] placeholder:text-[#8E9DAE]"
                 />
               </div>
@@ -257,10 +261,17 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
           })}
         </div>
 
+        {!allReasonsFilled && (
+          <p className="mt-4 text-[11px] font-semibold text-[#546E91] text-center">
+            Lengkapi alasan singkat untuk keempat indikator sebelum mengirim.
+          </p>
+        )}
+
         <button
           type="button"
+          disabled={!allReasonsFilled}
           onClick={onSendMood}
-          className="mt-6 w-full px-4 py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center cursor-pointer"
+          className="mt-3 w-full px-4 py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center cursor-pointer"
         >
           <span className="inline-flex items-center justify-center gap-2 max-w-full">
             <Send className="w-4 h-4 shrink-0" />

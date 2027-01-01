@@ -335,9 +335,11 @@ export function App() {
       <header className="sticky top-0 z-30 bg-[#1B3A68] border-b-2 border-[#191939] text-[#FDFBF2]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[#F2E199] border-2 border-[#191939] flex items-center justify-center shrink-0">
-              <MoodSticker stickerId={currentUser.avatarSticker} size={34} />
-            </div>
+            <img
+              src="/icons/logo.png"
+              alt="OurDays"
+              className="w-11 h-11 rounded-full bg-[#FDFBF2] border-2 border-[#191939] object-cover shrink-0"
+            />
             <div className="min-w-0">
               <h1 className="font-artsy text-lg sm:text-xl font-bold text-[#F2E199] leading-tight truncate">
                 Hai, {myNickname}!

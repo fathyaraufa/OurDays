@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Flame, Heart, Send, ShieldCheck, Sparkles } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { MoodScores, PartnerProfile, SentMoodEntry } from '../types';
 import { computeStickerForMood, MoodSticker, STICKER_META } from './Stickers';
 
@@ -17,7 +17,7 @@ const INDICATOR_CONFIG: {
   key: keyof MoodScores;
   label: string;
   subtitle: string;
-  icon: React.FC<{ className?: string }>;
+  iconSrc: string;
   barBg: string;
   sliderHex: string;
   badgeBg: string;
@@ -26,7 +26,7 @@ const INDICATOR_CONFIG: {
     key: 'trust',
     label: 'Trust',
     subtitle: 'Tingkat kepercayaan satu sama lain',
-    icon: ShieldCheck,
+    iconSrc: '/icons/trust.png',
     barBg: 'bg-[#6FB8E6]',
     sliderHex: '#6FB8E6',
     badgeBg: 'bg-[#6FB8E6] text-[#191939]',
@@ -35,7 +35,7 @@ const INDICATOR_CONFIG: {
     key: 'jealous',
     label: 'Jealous',
     subtitle: 'Rasa cemburu saat ini',
-    icon: Flame,
+    iconSrc: '/icons/jealous.png',
     barBg: 'bg-[#ECB44D]',
     sliderHex: '#ECB44D',
     badgeBg: 'bg-[#ECB44D] text-[#191939]',
@@ -44,7 +44,7 @@ const INDICATOR_CONFIG: {
     key: 'love',
     label: 'Love',
     subtitle: 'Rasa sayang yang lagi dirasain',
-    icon: Heart,
+    iconSrc: '/icons/love.png',
     barBg: 'bg-[#F2E199]',
     sliderHex: '#ECB44D',
     badgeBg: 'bg-[#F2E199] text-[#191939]',
@@ -53,7 +53,7 @@ const INDICATOR_CONFIG: {
     key: 'hope',
     label: 'Hope',
     subtitle: 'Harapan baik untuk kita berdua',
-    icon: Sparkles,
+    iconSrc: '/icons/hope.png',
     barBg: 'bg-[#1B3A68]',
     sliderHex: '#1B3A68',
     badgeBg: 'bg-[#1B3A68] text-[#F2E199]',
@@ -116,15 +116,18 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {INDICATOR_CONFIG.map((item) => {
               const val = partnerLatestMood.scores[item.key];
-              const Icon = item.icon;
               return (
                 <div
                   key={item.key}
                   className="bg-[#FDFBF2] rounded-2xl p-3.5 border-2 border-[#191939]"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#191939]">
-                      <Icon className="w-3.5 h-3.5" />
+                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#191939]">
+                      <img
+                        src={item.iconSrc}
+                        alt={item.label}
+                        className="w-7 h-7 rounded-full border border-[#191939] object-cover bg-white"
+                      />
                       {item.label}
                     </span>
                     <span className={`text-xs font-extrabold px-2 py-0.5 rounded-md border border-[#191939] ${item.badgeBg}`}>
@@ -170,16 +173,21 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
         <div className="space-y-4">
           {INDICATOR_CONFIG.map((item) => {
             const val = draftScores[item.key];
-            const Icon = item.icon;
             return (
               <div key={item.key} className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <div>
-                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#191939]">
-                      <Icon className="w-4 h-4 text-[#1B3A68]" />
-                      {item.label}
-                    </span>
-                    <p className="text-[11px] text-[#1B3A68]/80">{item.subtitle}</p>
+                  <div className="flex items-center gap-2.5">
+                    <img
+                      src={item.iconSrc}
+                      alt={item.label}
+                      className="w-9 h-9 rounded-full border-2 border-[#191939] object-cover bg-white shrink-0"
+                    />
+                    <div>
+                      <span className="text-sm font-bold text-[#191939]">
+                        {item.label}
+                      </span>
+                      <p className="text-[11px] text-[#1B3A68]/80">{item.subtitle}</p>
+                    </div>
                   </div>
                   <span className={`text-xs font-extrabold px-2.5 py-1 rounded-lg border border-[#191939] ${item.badgeBg}`}>
                     {val} / 10

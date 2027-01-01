@@ -7,7 +7,6 @@ import {
   signInWithGoogleIdToken,
   signUpWithEmail,
 } from '../data/supabaseService';
-import { MoodSticker } from './Stickers';
 
 declare global {
   interface Window {
@@ -161,19 +160,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
       >
         {/* Flat Artsy Banner */}
         <div className="bg-[#1B3A68] px-6 py-6 text-center border-b-2 border-[#191939]">
-          <div className="flex items-center justify-center gap-3 mb-2.5">
-            <motion.div
-              animate={{ rotate: [-4, 4, -4] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-            >
-              <MoodSticker stickerId="cozy-cloud" size={48} />
-            </motion.div>
-            <motion.div
-              animate={{ rotate: [4, -4, 4] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-            >
-              <MoodSticker stickerId="sunny-heart" size={48} />
-            </motion.div>
+          <div className="flex items-center justify-center mb-2.5">
+            <motion.img
+              src="/icons/logo.png"
+              alt="OurDays Logo"
+              animate={{ y: [0, -4, 0] }}
+              transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
+              className="w-20 h-20 object-contain rounded-full border-2 border-[#191939] bg-[#FDFBF2] shadow-[3px_3px_0px_#191939]"
+            />
           </div>
 
           <h1 className="font-artsy text-3xl font-bold text-[#F2E199] tracking-tight">

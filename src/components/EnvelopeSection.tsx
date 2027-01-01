@@ -50,32 +50,32 @@ export const ENVELOPE_MOTIFS: {
     id: 'blue-gingham',
     name: 'Kotak Biru',
     className: 'motif-blue-gingham',
-    flapColor: '#6FB8E6',
+    flapColor: '#B8D7F4',
   },
   {
     id: 'starlight-stripes',
     name: 'Garis Starlight',
     className: 'motif-starlight-stripes',
-    flapColor: '#ECB44D',
+    flapColor: '#FCE38A',
   },
   {
     id: 'midnight-stars',
     name: 'Bintang Malam',
     className: 'motif-midnight-stars',
-    flapColor: '#191939',
+    flapColor: '#5B7BA6',
     isDark: true,
   },
   {
     id: 'crescent-polka',
     name: 'Polka Bulan',
     className: 'motif-crescent-polka',
-    flapColor: '#ECB44D',
+    flapColor: '#F5CD64',
   },
   {
     id: 'cream-sketch',
     name: 'Krem Klasik',
     className: 'motif-cream-sketch',
-    flapColor: '#F2E199',
+    flapColor: '#FCE9A4',
   },
 ];
 
@@ -166,10 +166,10 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
           <button
             type="button"
             onClick={() => setFilterBox('inbox')}
-            className={`px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
               filterBox === 'inbox'
-                ? 'bg-[#6FB8E6] border-[#191939] text-[#191939] shadow-[2px_2px_0px_#191939]'
-                : 'bg-[#FDFBF2] border-[#1B3A68] text-[#1B3A68]'
+                ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_3px_10px_rgba(90,123,166,0.22)]'
+                : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)]'
             }`}
           >
             Dari {partner.nickname} ({inboxLetters.length})
@@ -177,10 +177,10 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
           <button
             type="button"
             onClick={() => setFilterBox('sent')}
-            className={`px-4 py-2 rounded-xl border-2 text-xs sm:text-sm font-bold transition cursor-pointer ${
+            className={`px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold transition cursor-pointer ${
               filterBox === 'sent'
-                ? 'bg-[#6FB8E6] border-[#191939] text-[#191939] shadow-[2px_2px_0px_#191939]'
-                : 'bg-[#FDFBF2] border-[#1B3A68] text-[#1B3A68]'
+                ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_3px_10px_rgba(90,123,166,0.22)]'
+                : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)]'
             }`}
           >
             Terkirim ({sentLetters.length})
@@ -190,7 +190,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
         <button
           type="button"
           onClick={() => setShowComposer((prev) => !prev)}
-          className="px-4 py-2 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] border-2 border-[#191939] text-[#191939] text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-[3px_3px_0px_#191939] transition cursor-pointer"
+          className="px-4 py-2 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] text-[#2F3E56] text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-[0_3px_10px_rgba(223,190,92,0.32)] transition cursor-pointer"
         >
           <PenLine className="w-4 h-4" />
           Tulis Surat
@@ -207,7 +207,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
             onSubmit={handleSendNewLetter}
             className="overflow-hidden"
           >
-            <div className="rounded-[24px] bg-[#FDFBF2] border-2 border-[#191939] shadow-[5px_5px_0px_#191939] p-5 sm:p-6 space-y-4">
+            <div className="rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.16)] p-5 sm:p-6 space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-artsy text-xl font-bold text-[#191939]">
                   Amplop Baru untuk {partner.nickname}
@@ -234,14 +234,14 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                         key={motif.id}
                         type="button"
                         onClick={() => setSelectedMotif(motif.id)}
-                        className={`p-2 rounded-xl border-2 text-left transition cursor-pointer ${
+                        className={`p-2 rounded-xl text-left transition cursor-pointer ${
                           active
-                            ? 'border-[#191939] bg-[#F2E199] shadow-[2px_2px_0px_#191939]'
-                            : 'border-[#1B3A68]/40 bg-white hover:border-[#1B3A68]'
+                            ? 'bg-[#FCE89D] shadow-[0_3px_10px_rgba(223,190,92,0.3)]'
+                            : 'bg-[#FAF4E3]/60 hover:bg-[#FAF4E3] shadow-2xs'
                         }`}
                       >
                         <div
-                          className={`w-full h-10 rounded-lg border border-[#191939] mb-1.5 ${motif.className}`}
+                          className={`w-full h-10 rounded-lg shadow-inner mb-1.5 ${motif.className}`}
                         />
                         <span className="block text-[11px] font-bold text-[#191939] truncate text-center">
                           {motif.name}
@@ -263,10 +263,10 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                       key={stamp}
                       type="button"
                       onClick={() => setSelectedStamp(stamp)}
-                      className={`p-1.5 rounded-xl border-2 transition cursor-pointer ${
+                      className={`p-1.5 rounded-xl transition cursor-pointer ${
                         selectedStamp === stamp
-                          ? 'bg-[#F2E199] border-[#191939] shadow-[2px_2px_0px_#191939]'
-                          : 'bg-white border-[#1B3A68]/30 hover:border-[#1B3A68]'
+                          ? 'bg-[#FCE89D] shadow-[0_3px_8px_rgba(223,190,92,0.3)]'
+                          : 'bg-[#FAF4E3]/60 hover:bg-[#FAF4E3] shadow-2xs'
                       }`}
                     >
                       <MoodSticker stickerId={stamp} size={30} />
@@ -281,7 +281,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                 value={draftTitle}
                 onChange={(e) => onChangeDraftTitle(e.target.value)}
                 placeholder="Judul singkat di depan amplop..."
-                className="w-full px-4 py-2.5 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm font-semibold text-[#191939]"
+                className="w-full px-4 py-2.5 rounded-xl bg-[#FAF4E3]/50 shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm font-semibold text-[#2F3E56]"
               />
 
               <textarea
@@ -291,13 +291,13 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                 onChange={(e) => onChangeDraftBody(e.target.value)}
                 placeholder={`Tulis isi surat hangat untuk ${partner.nickname}... (Privat sampai dikirim)`}
                 required
-                className="w-full px-4 py-3 rounded-xl bg-lined-paper border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none font-hand text-xl text-[#191939] resize-none"
+                className="w-full px-4 py-3 rounded-xl bg-lined-paper shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none font-hand text-xl text-[#2F3E56] resize-none"
               />
 
               <button
                 type="submit"
                 disabled={!draftBody.trim()}
-                className="w-full py-3 rounded-xl bg-[#6FB8E6] hover:bg-[#5CA8D8] border-2 border-[#191939] text-[#191939] font-bold text-sm flex items-center justify-center gap-2 shadow-[3px_3px_0px_#191939] disabled:opacity-50 cursor-pointer"
+                className="w-full py-3 rounded-2xl bg-[#CFE4F7] hover:bg-[#B8D7F4] text-[#2F3E56] font-bold text-sm flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(90,123,166,0.22)] disabled:opacity-50 cursor-pointer"
               >
                 <Send className="w-4 h-4" />
                 Kirim Amplop ke {partner.nickname}
@@ -309,9 +309,9 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
 
       {/* Literal Patterned Envelopes Grid (Responsive: 1 col mobile, 2 cols desktop) */}
       {displayedLetters.length === 0 ? (
-        <div className="rounded-[24px] bg-[#FDFBF2] border-2 border-dashed border-[#1B3A68] p-10 text-center">
-          <Mail className="w-10 h-10 text-[#1B3A68] mx-auto mb-2" />
-          <p className="text-sm font-semibold text-[#1B3A68]">
+        <div className="rounded-[28px] bg-[#FFFDF8] shadow-[0_8px_22px_rgba(90,123,166,0.12)] p-10 text-center">
+          <Mail className="w-10 h-10 text-[#6F8EB8] mx-auto mb-2" />
+          <p className="text-sm font-semibold text-[#546E91]">
             {filterBox === 'inbox'
               ? `Belum ada amplop surat dari ${partner.nickname}.`
               : 'Kamu belum mengirim amplop surat apa pun.'}
@@ -331,39 +331,38 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.985 }}
                 onClick={() => openEnvelopeModal(letter)}
-                className={`group relative w-full text-left rounded-2xl border-2 border-[#191939] shadow-[5px_5px_0px_#191939] overflow-hidden cursor-pointer transition ${motif.className}`}
+                className={`group relative w-full text-left rounded-3xl shadow-[0_8px_22px_rgba(90,123,166,0.18)] overflow-hidden cursor-pointer transition ${motif.className}`}
               >
                 {/* Literal Envelope Triangular Flap */}
-                <div className="relative h-20 w-full overflow-hidden border-b-2 border-[#191939]/30">
+                <div className="relative h-20 w-full overflow-hidden">
                   <div
-                    className="w-full h-full"
+                    className="w-full h-full shadow-sm"
                     style={{
                       backgroundColor: motif.flapColor,
                       clipPath: 'polygon(0 0, 50% 92%, 100% 0)',
-                      borderBottom: '2px solid #191939',
                     }}
                   />
                   {/* Center Wax/Sticker Seal on the flap tip */}
-                  <div className="absolute left-1/2 bottom-1 -translate-x-1/2 w-12 h-12 rounded-full bg-[#FDFBF2] border-2 border-[#191939] flex items-center justify-center shadow-[2px_2px_0px_#191939]">
+                  <div className="absolute left-1/2 bottom-1 -translate-x-1/2 w-12 h-12 rounded-full bg-[#FFFDF8] flex items-center justify-center shadow-[0_3px_10px_rgba(47,62,86,0.18)]">
                     <MoodSticker stickerId={letter.stampSticker} size={34} />
                   </div>
                 </div>
 
                 {/* Envelope Address Label Card on Front */}
                 <div className="p-4 pt-3">
-                  <div className="bg-[#FDFBF2] rounded-xl border-2 border-[#191939] p-3.5">
+                  <div className="bg-[#FFFDF8] rounded-2xl shadow-[0_3px_10px_rgba(47,62,86,0.1)] p-3.5">
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B3A68]">
                         {isInbox ? `Dari ${getNameById(letter.senderId)}` : `Untuk ${partner.nickname}`}
                       </span>
                       <div className="flex items-center gap-1.5">
                         {isUnread && (
-                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#ECB44D] border border-[#191939] text-[#191939]">
+                          <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FCE38A] shadow-2xs text-[#2F3E56]">
                             Baru!
                           </span>
                         )}
                         {letter.reply && (
-                          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-md bg-[#6FB8E6] border border-[#191939] text-[#191939]">
+                          <span className="inline-flex items-center gap-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full bg-[#CFE4F7] shadow-2xs text-[#2F3E56]">
                             <Check className="w-3 h-3" /> Dibalas
                           </span>
                         )}
@@ -415,7 +414,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
             >
               {/* Top Controls */}
               <div className="flex items-center justify-between mb-3">
-                <span className="text-xs font-bold text-[#191939] bg-[#F2E199] border-2 border-[#191939] px-3 py-1 rounded-xl">
+                <span className="text-xs font-bold text-[#2F3E56] bg-[#FCE89D] shadow-sm px-3 py-1 rounded-full">
                   {isFlipped
                     ? 'Bagian Belakang Amplop'
                     : isEnvelopeOpen
@@ -425,7 +424,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveLetterId(null)}
-                  className="p-2 rounded-xl bg-[#FDFBF2] border-2 border-[#191939] text-[#191939] hover:bg-[#F2E199] cursor-pointer"
+                  className="p-2 rounded-full bg-[#FFFDF8] shadow-sm text-[#2F3E56] hover:bg-[#FCE89D] cursor-pointer"
                   aria-label="Tutup amplop"
                 >
                   <X className="w-4 h-4" />
@@ -440,12 +439,12 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
               >
                 {/* FRONT OF ENVELOPE */}
                 <div
-                  className={`backface-hidden w-full rounded-[24px] border-2 border-[#191939] shadow-[8px_8px_0px_#191939] p-5 flex flex-col justify-between min-h-[410px] ${activeMotifMeta.className}`}
+                  className={`backface-hidden w-full rounded-[28px] shadow-[0_18px_48px_rgba(47,62,86,0.28)] p-5 flex flex-col justify-between min-h-[410px] ${activeMotifMeta.className}`}
                 >
                   {!isEnvelopeOpen ? (
                     /* Closed Literal Envelope */
                     <div className="flex-1 flex flex-col items-center justify-center text-center py-4">
-                      <div className="w-full max-w-[320px] bg-[#FDFBF2] rounded-2xl border-2 border-[#191939] shadow-[4px_4px_0px_#191939] overflow-hidden relative pb-6">
+                      <div className="w-full max-w-[320px] bg-[#FFFDF8] rounded-3xl shadow-[0_10px_28px_rgba(47,62,86,0.16)] overflow-hidden relative pb-6">
                         <div
                           className="h-20 w-full"
                           style={{
@@ -454,14 +453,14 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                           }}
                         />
                         <div className="-mt-7 flex flex-col items-center px-5">
-                          <div className="w-14 h-14 rounded-full bg-[#F2E199] border-2 border-[#191939] flex items-center justify-center mb-3 shadow-[2px_2px_0px_#191939]">
+                          <div className="w-14 h-14 rounded-full bg-[#FCE89D] flex items-center justify-center mb-3 shadow-[0_3px_10px_rgba(47,62,86,0.16)]">
                             <MoodSticker stickerId={activeLetter.stampSticker} size={38} />
                           </div>
-                          <p className="text-[11px] font-bold uppercase tracking-wider text-[#1B3A68]">
+                          <p className="text-[11px] font-bold uppercase tracking-wider text-[#546E91]">
                             Dari {getNameById(activeLetter.senderId)} untuk{' '}
                             {getNameById(activeLetter.recipientId)}
                           </p>
-                          <h3 className="font-artsy text-lg font-bold text-[#191939] mt-1">
+                          <h3 className="font-artsy text-lg font-bold text-[#2F3E56] mt-1">
                             {activeLetter.title || 'Surat Kecil Untukmu'}
                           </h3>
                         </div>
@@ -470,7 +469,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                       <button
                         type="button"
                         onClick={handleOpenEnvelope}
-                        className="mt-6 px-6 py-3 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] border-2 border-[#191939] text-[#191939] font-bold text-sm shadow-[3px_3px_0px_#191939] active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer"
+                        className="mt-6 px-6 py-3 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.4)] active:translate-y-0.5 transition flex items-center gap-2 cursor-pointer"
                       >
                         <MailOpen className="w-4 h-4" />
                         Buka Amplop
@@ -484,36 +483,36 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                       transition={{ duration: 0.42, ease: 'easeOut' }}
                       className="flex-1 flex flex-col justify-between"
                     >
-                      <div className="bg-lined-paper rounded-2xl border-2 border-[#191939] p-5 flex-1 shadow-[3px_3px_0px_#191939]">
-                        <div className="flex items-center justify-between gap-2 pb-2.5 mb-3 border-b-2 border-dashed border-[#6FB8E6]">
+                      <div className="bg-lined-paper rounded-3xl p-5 flex-1 shadow-[0_8px_24px_rgba(47,62,86,0.14)]">
+                        <div className="flex items-center justify-between gap-2 pb-2.5 mb-3">
                           <div>
-                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1B3A68]">
+                            <p className="text-[11px] font-bold uppercase tracking-wider text-[#546E91]">
                               Untuk {getNameById(activeLetter.recipientId)}
                             </p>
-                            <h3 className="font-artsy text-lg font-bold text-[#191939]">
+                            <h3 className="font-artsy text-lg font-bold text-[#2F3E56]">
                               {activeLetter.title || 'Surat Kecil Untukmu'}
                             </h3>
                           </div>
                           <MoodSticker stickerId={activeLetter.stampSticker} size={34} />
                         </div>
 
-                        <p className="font-hand text-xl text-[#191939] whitespace-pre-wrap leading-7">
+                        <p className="font-hand text-xl text-[#2F3E56] whitespace-pre-wrap leading-7">
                           {activeLetter.body}
                         </p>
 
-                        <p className="font-hand text-lg text-[#1B3A68] text-right mt-5">
+                        <p className="font-hand text-lg text-[#546E91] text-right mt-5">
                           — {getNameById(activeLetter.senderId)}
                         </p>
                       </div>
 
                       <div className="pt-4 flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#FDFBF2] border border-[#191939] text-[#191939]">
+                        <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FFFDF8] shadow-xs text-[#2F3E56]">
                           {formatLetterDate(activeLetter.sentAt)}
                         </span>
                         <button
                           type="button"
                           onClick={handleFlipToggle}
-                          className="px-4 py-2.5 rounded-xl bg-[#F2E199] hover:bg-[#ECB44D] border-2 border-[#191939] text-[#191939] font-bold text-xs flex items-center gap-1.5 shadow-[2px_2px_0px_#191939] cursor-pointer transition"
+                          className="px-4 py-2.5 rounded-2xl bg-[#FCE89D] hover:bg-[#F7D76B] text-[#2F3E56] font-bold text-xs flex items-center gap-1.5 shadow-[0_3px_10px_rgba(223,190,92,0.35)] cursor-pointer transition"
                         >
                           <RotateCw className="w-3.5 h-3.5" />
                           {activeLetter.reply
@@ -526,34 +525,34 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                 </div>
 
                 {/* BACK OF ENVELOPE (Reply directly on the back) */}
-                <div className="backface-hidden rotate-y-180 absolute inset-0 w-full rounded-[24px] bg-[#FDFBF2] border-2 border-[#191939] shadow-[8px_8px_0px_#191939] p-5 flex flex-col justify-between min-h-[410px]">
+                <div className="backface-hidden rotate-y-180 absolute inset-0 w-full rounded-[28px] bg-[#FFFDF8] shadow-[0_18px_48px_rgba(47,62,86,0.28)] p-5 flex flex-col justify-between min-h-[410px]">
                   <div>
-                    <div className="flex items-start justify-between border-b-2 border-dashed border-[#1B3A68]/40 pb-3 mb-4">
+                    <div className="flex items-start justify-between pb-3 mb-4">
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#1B3A68]">
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#546E91]">
                           Bagian Belakang Amplop
                         </span>
-                        <h3 className="font-artsy text-lg font-bold text-[#191939] mt-0.5">
+                        <h3 className="font-artsy text-lg font-bold text-[#2F3E56] mt-0.5">
                           Catatan Balasan
                         </h3>
                       </div>
-                      <div className="p-1.5 rounded-xl bg-[#F2E199] border-2 border-[#191939] rotate-6">
+                      <div className="p-1.5 rounded-2xl bg-[#FCE89D] shadow-xs rotate-6">
                         <MoodSticker stickerId={activeLetter.stampSticker} size={32} />
                       </div>
                     </div>
 
                     {activeLetter.reply ? (
                       <div className="space-y-3">
-                        <div className="bg-lined-paper rounded-2xl border-2 border-[#1B3A68] p-4">
-                          <p className="font-hand text-xl text-[#191939] whitespace-pre-wrap">
+                        <div className="bg-lined-paper rounded-2xl shadow-inner p-4">
+                          <p className="font-hand text-xl text-[#2F3E56] whitespace-pre-wrap">
                             "{activeLetter.reply.text}"
                           </p>
-                          <p className="font-hand text-base text-[#1B3A68] text-right mt-3">
+                          <p className="font-hand text-base text-[#546E91] text-right mt-3">
                             — {getNameById(activeLetter.reply.senderId)},{' '}
                             {formatLetterDate(activeLetter.reply.sentAt)}
                           </p>
                         </div>
-                        <p className="text-xs text-center text-[#1B3A68] font-bold">
+                        <p className="text-xs text-center text-[#546E91] font-bold">
                           Balasan sudah terkirim di belakang amplop ini.
                         </p>
                       </div>
@@ -566,20 +565,20 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                           onChange={(e) => setReplyText(e.target.value)}
                           placeholder={`Tulis balasan singkat untuk ${getNameById(activeLetter.senderId)}...`}
                           required
-                          className="w-full rounded-2xl bg-lined-paper border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none p-3.5 font-hand text-xl text-[#191939] resize-none"
+                          className="w-full rounded-2xl bg-lined-paper shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none p-3.5 font-hand text-xl text-[#2F3E56] resize-none"
                         />
                         <button
                           type="submit"
                           disabled={!replyText.trim()}
-                          className="w-full py-3 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] border-2 border-[#191939] text-[#191939] font-bold text-sm shadow-[3px_3px_0px_#191939] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
+                          className="w-full py-3 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] text-[#2F3E56] font-bold text-sm shadow-[0_4px_12px_rgba(223,190,92,0.35)] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
                         >
                           <Send className="w-4 h-4" />
                           Kirim Balasan
                         </button>
                       </form>
                     ) : (
-                      <div className="bg-[#FAF4E1] rounded-2xl border-2 border-dashed border-[#1B3A68] p-6 text-center">
-                        <p className="text-sm font-medium text-[#1B3A68]">
+                      <div className="bg-[#FAF4E1] rounded-2xl shadow-inner p-6 text-center">
+                        <p className="text-sm font-medium text-[#546E91]">
                           {partner.nickname} belum menuliskan balasan di belakang amplop ini.
                         </p>
                       </div>
@@ -590,7 +589,7 @@ export const EnvelopeSection: React.FC<EnvelopeSectionProps> = ({
                     <button
                       type="button"
                       onClick={handleFlipToggle}
-                      className="px-4 py-2 rounded-xl bg-[#6FB8E6] hover:bg-[#5CA8D8] border-2 border-[#191939] text-[#191939] font-bold text-xs flex items-center gap-1.5 shadow-[2px_2px_0px_#191939] cursor-pointer transition"
+                      className="px-4 py-2 rounded-2xl bg-[#CFE4F7] hover:bg-[#B8D7F4] text-[#2F3E56] font-bold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition"
                     >
                       <RotateCw className="w-3.5 h-3.5" />
                       Balik ke Depan

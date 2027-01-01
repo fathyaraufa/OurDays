@@ -50,10 +50,10 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
         <button
           type="button"
           onClick={() => setSubTab('compose')}
-          className={`py-3 px-4 rounded-2xl border-2 font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ${
+          className={`py-3 px-4 rounded-2xl font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ${
             subTab === 'compose'
-              ? 'bg-[#F2E199] border-[#191939] text-[#191939] shadow-[3px_3px_0px_#191939]'
-              : 'bg-[#FDFBF2] border-[#1B3A68] text-[#1B3A68] hover:bg-[#F2E199]/40'
+              ? 'bg-[#FCE89D] text-[#2F3E56] shadow-[0_4px_12px_rgba(223,190,92,0.32)]'
+              : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)] hover:bg-[#FCE89D]/40'
           }`}
         >
           Aku Lagi Butuh Apa
@@ -62,19 +62,19 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
         <button
           type="button"
           onClick={() => setSubTab('inbox')}
-          className={`relative py-3 px-4 rounded-2xl border-2 font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ${
+          className={`relative py-3 px-4 rounded-2xl font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2 ${
             subTab === 'inbox'
-              ? 'bg-[#6FB8E6] border-[#191939] text-[#191939] shadow-[3px_3px_0px_#191939]'
-              : 'bg-[#FDFBF2] border-[#1B3A68] text-[#1B3A68] hover:bg-[#6FB8E6]/25'
+              ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_4px_12px_rgba(90,123,166,0.22)]'
+              : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)] hover:bg-[#CFE4F7]/40'
           }`}
         >
           <span>Dari {partner.nickname}</span>
           {hasUnreadNeed && (
             <span
-              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#ECB44D] border-2 border-[#191939] text-[#191939] animate-bounce"
+              className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FCE38A] shadow-xs text-[#2F3E56] animate-bounce"
               title="Ada pesan baru belum dibaca"
             >
-              <Star className="w-3.5 h-3.5 fill-[#191939]" />
+              <Star className="w-3.5 h-3.5 fill-[#2F3E56]" />
             </span>
           )}
         </button>
@@ -86,12 +86,12 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
           key="compose"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[24px] bg-[#FDFBF2] border-2 border-[#1B3A68] shadow-[5px_5px_0px_#1B3A68] p-5 sm:p-6"
+          className="rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.14)] p-5 sm:p-6"
         >
-          <h3 className="font-artsy text-xl font-bold text-[#191939]">
+          <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
             Aku Lagi Butuh Apa...
           </h3>
-          <p className="text-xs sm:text-sm text-[#1B3A68] mt-1 mb-4">
+          <p className="text-xs sm:text-sm text-[#546E91] mt-1 mb-4">
             Tulis langsung apa yang lagi kamu butuhkan saat ini. Tidak terlihat {partner.nickname} sebelum kamu kirim.
           </p>
 
@@ -101,14 +101,14 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
             value={draftNeedText}
             onChange={(e) => onChangeDraftNeedText(e.target.value)}
             placeholder={`Contoh: Lagi pengen ditemani cerita sebentar malam ini...`}
-            className="w-full rounded-2xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none p-4 text-sm text-[#191939] placeholder:text-[#8E9DAE] resize-none transition"
+            className="w-full rounded-2xl bg-[#FAF6EA]/60 shadow-inner focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none p-4 text-sm text-[#2F3E56] placeholder:text-[#8E9DAE] resize-none transition"
           />
 
           <div className="flex items-center justify-between mt-2 mb-4">
-            <span className="text-[11px] font-semibold text-[#1B3A68]">
+            <span className="text-[11px] font-semibold text-[#546E91]">
               Privat sampai dikirim
             </span>
-            <span className="text-xs font-bold text-[#1B3A68]">
+            <span className="text-xs font-bold text-[#546E91]">
               {draftNeedText.length}/220
             </span>
           </div>
@@ -117,7 +117,7 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
             type="button"
             disabled={!draftNeedText.trim()}
             onClick={onSendNeed}
-            className="w-full py-3.5 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-0.5 text-[#191939] font-bold text-sm border-2 border-[#191939] shadow-[3px_3px_0px_#191939] transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-45 disabled:cursor-not-allowed active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center gap-2 cursor-pointer"
           >
             <Send className="w-4 h-4" />
             {justSentNeed ? `Terkirim ke ${partner.nickname}!` : `Kirim ke ${partner.nickname}`}
@@ -131,17 +131,17 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
           key="inbox"
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-[24px] bg-[#F2E199] border-2 border-[#191939] shadow-[5px_5px_0px_#191939] p-5 sm:p-6"
+          className="rounded-[28px] bg-[#FCE89D] shadow-[0_10px_28px_rgba(223,190,92,0.22)] p-5 sm:p-6"
         >
           <div className="flex items-center justify-between gap-3 mb-4">
             <div className="flex items-center gap-3">
               <MoodSticker stickerId={partner.avatarSticker} size={42} />
               <div>
-                <h3 className="font-artsy text-xl font-bold text-[#191939]">
+                <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
                   Kata {partner.nickname} dia...
                 </h3>
                 {partnerLatestNeed && (
-                  <p className="text-xs font-semibold text-[#1B3A68]">
+                  <p className="text-xs font-semibold text-[#546E91]">
                     Dikirim {formatShortTime(partnerLatestNeed.sentAt)}
                   </p>
                 )}
@@ -150,14 +150,14 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
           </div>
 
           {partnerLatestNeed ? (
-            <div className="bg-[#FDFBF2] rounded-2xl border-2 border-[#191939] p-5">
-              <p className="font-hand text-2xl leading-relaxed text-[#191939]">
+            <div className="bg-[#FFFDF8] rounded-2xl shadow-[0_3px_10px_rgba(90,123,166,0.12)] p-5">
+              <p className="font-hand text-2xl leading-relaxed text-[#2F3E56]">
                 "{partnerLatestNeed.text}"
               </p>
             </div>
           ) : (
-            <div className="bg-[#FDFBF2] rounded-2xl border-2 border-dashed border-[#1B3A68] p-6 text-center">
-              <p className="text-sm font-medium text-[#1B3A68]">
+            <div className="bg-[#FFFDF8] rounded-2xl shadow-[0_3px_10px_rgba(90,123,166,0.12)] p-6 text-center">
+              <p className="text-sm font-medium text-[#546E91]">
                 Belum ada catatan kebutuhan yang dikirim oleh {partner.nickname}.
               </p>
             </div>

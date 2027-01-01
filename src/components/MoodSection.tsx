@@ -27,36 +27,36 @@ const INDICATOR_CONFIG: {
     label: 'Trust',
     subtitle: 'Tingkat kepercayaan satu sama lain',
     iconSrc: '/icons/trust.png',
-    barBg: 'bg-[#6FB8E6]',
-    sliderHex: '#6FB8E6',
-    badgeBg: 'bg-[#6FB8E6] text-[#191939]',
+    barBg: 'bg-[#8DBCE6]',
+    sliderHex: '#8DBCE6',
+    badgeBg: 'bg-[#DCEBFB] text-[#2F3E56]',
   },
   {
     key: 'jealous',
     label: 'Jealous',
     subtitle: 'Rasa cemburu saat ini',
     iconSrc: '/icons/jealous.png',
-    barBg: 'bg-[#ECB44D]',
-    sliderHex: '#ECB44D',
-    badgeBg: 'bg-[#ECB44D] text-[#191939]',
+    barBg: 'bg-[#F5CD64]',
+    sliderHex: '#F5CD64',
+    badgeBg: 'bg-[#FCE89D] text-[#2F3E56]',
   },
   {
     key: 'love',
     label: 'Love',
     subtitle: 'Rasa sayang yang lagi dirasain',
     iconSrc: '/icons/love.png',
-    barBg: 'bg-[#F2E199]',
-    sliderHex: '#ECB44D',
-    badgeBg: 'bg-[#F2E199] text-[#191939]',
+    barBg: 'bg-[#FCE38A]',
+    sliderHex: '#F5CD64',
+    badgeBg: 'bg-[#FFF3C4] text-[#2F3E56]',
   },
   {
     key: 'hope',
     label: 'Hope',
     subtitle: 'Harapan baik untuk kita berdua',
     iconSrc: '/icons/hope.png',
-    barBg: 'bg-[#1B3A68]',
-    sliderHex: '#1B3A68',
-    badgeBg: 'bg-[#1B3A68] text-[#F2E199]',
+    barBg: 'bg-[#6F8EB8]',
+    sliderHex: '#6F8EB8',
+    badgeBg: 'bg-[#CFE4F7] text-[#2F3E56]',
   },
 ];
 
@@ -83,31 +83,31 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-      {/* Partner's Sent Mood Card (Flat Artsy Blue & Starlight) */}
+      {/* Partner's Sent Mood Card (Soft Pastel Sky Blue, shadow only) */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        className="rounded-[24px] bg-[#6FB8E6] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] p-5 sm:p-6"
+        className="rounded-[28px] bg-[#CFE4F7] shadow-[0_10px_28px_rgba(90,123,166,0.16)] p-5 sm:p-6"
       >
         <div className="flex items-start justify-between gap-3 mb-4">
           <div>
-            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-lg bg-[#F2E199] border-2 border-[#191939] text-[#191939]">
+            <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FCE89D] shadow-[0_2px_6px_rgba(47,62,86,0.12)] text-[#2F3E56]">
               Perasaan {partner.nickname}
             </span>
-            <h2 className="font-artsy text-xl font-bold text-[#191939] mt-2.5">
+            <h2 className="font-artsy text-xl font-bold text-[#2F3E56] mt-2.5">
               {partnerLatestMood
                 ? STICKER_META[partnerLatestMood.stickerId].label
                 : `Belum ada kiriman dari ${partner.nickname}`}
             </h2>
             {partnerLatestMood && (
-              <p className="text-xs font-semibold text-[#1B3A68] mt-0.5">
+              <p className="text-xs font-semibold text-[#546E91] mt-0.5">
                 Dikirim {formatShortTime(partnerLatestMood.sentAt)}
               </p>
             )}
           </div>
           {partnerLatestMood && (
-            <div className="shrink-0 bg-[#FDFBF2] rounded-2xl p-2 border-2 border-[#191939] shadow-[2px_2px_0px_#191939]">
-              <MoodSticker stickerId={partnerLatestMood.stickerId} size={52} />
+            <div className="shrink-0 bg-[#FFFDF8] rounded-full p-2 shadow-[0_4px_12px_rgba(90,123,166,0.18)]">
+              <MoodSticker stickerId={partnerLatestMood.stickerId} size={50} />
             </div>
           )}
         </div>
@@ -119,24 +119,24 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
               return (
                 <div
                   key={item.key}
-                  className="bg-[#FDFBF2] rounded-2xl p-3.5 border-2 border-[#191939]"
+                  className="bg-[#FFFDF8] rounded-2xl p-3.5 shadow-[0_3px_10px_rgba(90,123,166,0.1)]"
                 >
                   <div className="flex items-center justify-between mb-2">
-                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#191939]">
+                    <span className="inline-flex items-center gap-2 text-xs font-bold text-[#2F3E56]">
                       <img
                         src={item.iconSrc}
                         alt={item.label}
-                        className="w-7 h-7 rounded-full border border-[#191939] object-cover bg-white"
+                        className="w-8 h-8 object-contain"
                       />
                       {item.label}
                     </span>
-                    <span className={`text-xs font-extrabold px-2 py-0.5 rounded-md border border-[#191939] ${item.badgeBg}`}>
+                    <span className={`text-xs font-extrabold px-2.5 py-0.5 rounded-full shadow-2xs ${item.badgeBg}`}>
                       {val}/10
                     </span>
                   </div>
-                  <div className="w-full h-2.5 rounded-full bg-[#FAF4E1] border border-[#191939] overflow-hidden">
+                  <div className="w-full h-2.5 rounded-full bg-[#FAF4E3] shadow-inner overflow-hidden">
                     <div
-                      className={`h-full ${item.barBg} transition-all duration-500`}
+                      className={`h-full rounded-full ${item.barBg} transition-all duration-500`}
                       style={{ width: `${val * 10}%` }}
                     />
                   </div>
@@ -145,26 +145,26 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
             })}
           </div>
         ) : (
-          <p className="text-sm font-medium text-[#191939] bg-[#FDFBF2] rounded-2xl p-4 border-2 border-dashed border-[#191939]">
+          <p className="text-sm font-medium text-[#465C7B] bg-[#FFFDF8] rounded-2xl p-4 shadow-[0_3px_10px_rgba(90,123,166,0.1)]">
             Kamu hanya bisa melihat perasaan setelah {partner.nickname} menekan tombol kirim.
           </p>
         )}
       </motion.div>
 
       {/* My Private Mood Composer */}
-      <div className="rounded-[24px] bg-[#FDFBF2] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] p-5 sm:p-6">
+      <div className="rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.14)] p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3 mb-5">
           <div>
-            <h3 className="font-artsy text-xl font-bold text-[#191939]">
+            <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
               Isi Perasaanmu Hari Ini
             </h3>
-            <p className="text-xs text-[#1B3A68] font-medium">
+            <p className="text-xs text-[#546E91] font-medium">
               Privat sampai kamu kirim ke {partner.nickname}
             </p>
           </div>
-          <div className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border-2 ${previewMeta.bg} ${previewMeta.border}`}>
+          <div className={`flex items-center gap-2 px-3 py-1.5 rounded-2xl shadow-xs ${previewMeta.bg}`}>
             <MoodSticker stickerId={previewSticker} size={28} />
-            <span className="text-[11px] font-bold text-[#191939] hidden sm:inline">
+            <span className="text-[11px] font-bold text-[#2F3E56] hidden sm:inline">
               {previewMeta.label}
             </span>
           </div>
@@ -180,16 +180,16 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
                     <img
                       src={item.iconSrc}
                       alt={item.label}
-                      className="w-9 h-9 rounded-full border-2 border-[#191939] object-cover bg-white shrink-0"
+                      className="w-10 h-10 object-contain shrink-0"
                     />
                     <div>
-                      <span className="text-sm font-bold text-[#191939]">
+                      <span className="text-sm font-bold text-[#2F3E56]">
                         {item.label}
                       </span>
-                      <p className="text-[11px] text-[#1B3A68]/80">{item.subtitle}</p>
+                      <p className="text-[11px] text-[#546E91]">{item.subtitle}</p>
                     </div>
                   </div>
-                  <span className={`text-xs font-extrabold px-2.5 py-1 rounded-lg border border-[#191939] ${item.badgeBg}`}>
+                  <span className={`text-xs font-extrabold px-2.5 py-1 rounded-full shadow-2xs ${item.badgeBg}`}>
                     {val} / 10
                   </span>
                 </div>
@@ -217,7 +217,7 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
         <button
           type="button"
           onClick={onSendMood}
-          className="mt-6 w-full py-3.5 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] active:translate-y-0.5 text-[#191939] font-bold text-sm border-2 border-[#191939] shadow-[3px_3px_0px_#191939] transition flex items-center justify-center gap-2 cursor-pointer"
+          className="mt-6 w-full py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_14px_rgba(223,190,92,0.38)] transition flex items-center justify-center gap-2 cursor-pointer"
         >
           <Send className="w-4 h-4" />
           {justSentMood ? `Terkirim ke ${partner.nickname}!` : `Kirim Perasaan ke ${partner.nickname}`}

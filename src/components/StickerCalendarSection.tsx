@@ -65,16 +65,16 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       {/* Monthly Calendar Card */}
-      <div className="lg:col-span-7 rounded-[24px] bg-[#FDFBF2] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] p-4 sm:p-6">
+      <div className="lg:col-span-7 rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.14)] p-4 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex gap-2">
             <button
               type="button"
               onClick={() => setOwnerFilter(partner.id)}
-              className={`px-3.5 py-1.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
                 ownerFilter === partner.id
-                  ? 'bg-[#6FB8E6] border-[#191939] text-[#191939] shadow-[2px_2px_0px_#191939]'
-                  : 'bg-white border-[#1B3A68] text-[#1B3A68]'
+                  ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_3px_8px_rgba(90,123,166,0.2)]'
+                  : 'bg-[#FAF4E3]/70 text-[#465C7B] shadow-2xs'
               }`}
             >
               Stiker {partner.nickname}
@@ -82,10 +82,10 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
             <button
               type="button"
               onClick={() => setOwnerFilter(currentUser)}
-              className={`px-3.5 py-1.5 rounded-xl border-2 text-xs font-bold transition cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition cursor-pointer ${
                 ownerFilter === currentUser
-                  ? 'bg-[#6FB8E6] border-[#191939] text-[#191939] shadow-[2px_2px_0px_#191939]'
-                  : 'bg-white border-[#1B3A68] text-[#1B3A68]'
+                  ? 'bg-[#CFE4F7] text-[#2F3E56] shadow-[0_3px_8px_rgba(90,123,166,0.2)]'
+                  : 'bg-[#FAF4E3]/70 text-[#465C7B] shadow-2xs'
               }`}
             >
               Stiker Kamu
@@ -96,7 +96,7 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
             <button
               type="button"
               onClick={() => setViewDate(new Date(year, month - 1, 1))}
-              className="p-2 rounded-xl bg-white border-2 border-[#1B3A68] hover:bg-[#F2E199] text-[#191939] cursor-pointer"
+              className="p-2 rounded-xl bg-[#FAF4E3] hover:bg-[#FCE89D] shadow-xs text-[#2F3E56] cursor-pointer"
               aria-label="Bulan sebelumnya"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -104,7 +104,7 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
             <button
               type="button"
               onClick={() => setViewDate(new Date(year, month + 1, 1))}
-              className="p-2 rounded-xl bg-white border-2 border-[#1B3A68] hover:bg-[#F2E199] text-[#191939] cursor-pointer"
+              className="p-2 rounded-xl bg-[#FAF4E3] hover:bg-[#FCE89D] shadow-xs text-[#2F3E56] cursor-pointer"
               aria-label="Bulan berikutnya"
             >
               <ChevronRight className="w-4 h-4" />
@@ -139,12 +139,12 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
                 key={cell.dateKey}
                 type="button"
                 onClick={() => setSelectedDateKey(cell.dateKey)}
-                className={`h-14 sm:h-16 rounded-xl border-2 flex flex-col items-center justify-between py-1.5 px-1 transition cursor-pointer ${
+                className={`h-14 sm:h-16 rounded-2xl flex flex-col items-center justify-between py-1.5 px-1 transition cursor-pointer ${
                   isSelected
-                    ? 'bg-[#F2E199] border-[#191939] shadow-[2px_2px_0px_#191939]'
+                    ? 'bg-[#FCE89D] shadow-[0_3px_10px_rgba(223,190,92,0.35)]'
                     : isToday
-                    ? 'bg-[#6FB8E6]/35 border-[#1B3A68]'
-                    : 'bg-white border-[#1B3A68]/25 hover:border-[#1B3A68]'
+                    ? 'bg-[#CFE4F7]/65 shadow-[0_2px_8px_rgba(90,123,166,0.18)]'
+                    : 'bg-[#FAF4E3]/45 hover:bg-[#FAF4E3] shadow-2xs'
                 }`}
               >
                 <span
@@ -168,47 +168,47 @@ export const StickerCalendarSection: React.FC<StickerCalendarSectionProps> = ({
       </div>
 
       {/* Selected Day Sticker Detail Card */}
-      <div className="lg:col-span-5 rounded-[24px] bg-[#F2E199] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] p-5 sm:p-6">
-        <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-[#1B3A68] text-[#F2E199] mb-3">
+      <div className="lg:col-span-5 rounded-[28px] bg-[#FCE89D] shadow-[0_10px_28px_rgba(223,190,92,0.22)] p-5 sm:p-6">
+        <span className="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#CFE4F7] shadow-2xs text-[#2F3E56] mb-3">
           Catatan Stiker Harian
         </span>
 
         {selectedEntry ? (
           <div className="space-y-4">
             <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-[#FDFBF2] border-2 border-[#191939] flex items-center justify-center shrink-0 shadow-[2px_2px_0px_#191939]">
+              <div className="w-16 h-16 rounded-2xl bg-[#FFFDF8] flex items-center justify-center shrink-0 shadow-[0_3px_10px_rgba(90,123,166,0.14)]">
                 <MoodSticker stickerId={selectedEntry.stickerId} size={46} />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-[#1B3A68]">
+                <p className="text-xs font-bold text-[#546E91]">
                   {selectedDateKey} • {ownerFilter === currentUser ? 'Kamu' : partner.nickname}
                 </p>
-                <h3 className="font-artsy text-xl font-bold text-[#191939]">
+                <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
                   {STICKER_META[selectedEntry.stickerId].label}
                 </h3>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-2.5">
-              <div className="bg-[#FDFBF2] border-2 border-[#191939] rounded-xl px-3 py-2 text-xs font-bold text-[#191939]">
+              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
                 Trust: {selectedEntry.scores.trust}/10
               </div>
-              <div className="bg-[#FDFBF2] border-2 border-[#191939] rounded-xl px-3 py-2 text-xs font-bold text-[#191939]">
+              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
                 Jealous: {selectedEntry.scores.jealous}/10
               </div>
-              <div className="bg-[#FDFBF2] border-2 border-[#191939] rounded-xl px-3 py-2 text-xs font-bold text-[#191939]">
+              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
                 Love: {selectedEntry.scores.love}/10
               </div>
-              <div className="bg-[#FDFBF2] border-2 border-[#191939] rounded-xl px-3 py-2 text-xs font-bold text-[#191939]">
+              <div className="bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2 text-xs font-bold text-[#2F3E56]">
                 Hope: {selectedEntry.scores.hope}/10
               </div>
             </div>
           </div>
         ) : (
-          <div className="bg-[#FDFBF2] rounded-2xl border-2 border-dashed border-[#1B3A68] p-6 text-center">
-            <p className="text-sm font-medium text-[#1B3A68]">
+          <div className="bg-[#FFFDF8] rounded-2xl shadow-xs p-6 text-center">
+            <p className="text-sm font-medium text-[#546E91]">
               Belum ada stiker perasaan yang dikirim pada tanggal{' '}
-              <span className="font-bold text-[#191939]">{selectedDateKey}</span>.
+              <span className="font-bold text-[#2F3E56]">{selectedDateKey}</span>.
             </p>
           </div>
         )}

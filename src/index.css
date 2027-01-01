@@ -2,25 +2,25 @@
 
 @layer base {
   :root {
-    --starlight: #F2E199;
-    --blue-skies: #6FB8E6;
-    --crescent-moon: #ECB44D;
-    --city-night: #1B3A68;
-    --darkest-blue: #191939;
-    --paper-cream: #FDFBF2;
-    --paper-warm: #FAF4E1;
+    --starlight: #FCE89D;
+    --blue-skies: #B5D5F0;
+    --crescent-moon: #F5CD64;
+    --city-night: #5A7BA6;
+    --darkest-blue: #2F3E56;
+    --paper-cream: #FFFDF8;
+    --paper-warm: #FAF6EA;
   }
 
   body {
     font-family: 'Open Sauce One', 'Open Sauce Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-    background-color: #FAF4E1;
-    color: #191939;
+    background-color: #FAF6EA;
+    color: #2F3E56;
     margin: 0;
     -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, .font-artsy {
-    font-family: 'Fraunces', 'Open Sauce One', Georgia, serif;
+    font-family: 'Fredoka', 'Open Sauce One', sans-serif;
   }
 
   .font-hand {
@@ -28,67 +28,67 @@
   }
 }
 
-/* Artsy flat stationery patterns (no gradients) */
+/* Soft polka-dot stationery paper matching the sticker backgrounds */
 .bg-artsy-paper {
-  background-color: #FAF4E1;
-  background-image: radial-gradient(rgba(27, 58, 104, 0.1) 1.2px, transparent 1.2px);
-  background-size: 20px 20px;
+  background-color: #FAF6EA;
+  background-image: radial-gradient(rgba(141, 182, 222, 0.28) 2px, transparent 2px);
+  background-size: 24px 24px;
 }
 
 .bg-lined-paper {
-  background-color: #FDFBF2;
+  background-color: #FFFDF8;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0px,
     transparent 27px,
-    rgba(111, 184, 230, 0.35) 27px,
-    rgba(111, 184, 230, 0.35) 28px
+    rgba(162, 198, 232, 0.35) 27px,
+    rgba(162, 198, 232, 0.35) 28px
   );
   line-height: 28px;
 }
 
-/* 5 Envelope Motifs (flat & patterned, no gradients) */
+/* 5 Soft Pastel Envelope Motifs matching the sticker world */
 .motif-blue-gingham {
-  background-color: #FDFBF2;
+  background-color: #FFFDF8;
   background-image:
-    linear-gradient(90deg, rgba(111, 184, 230, 0.28) 50%, transparent 50%),
-    linear-gradient(rgba(111, 184, 230, 0.28) 50%, transparent 50%);
+    linear-gradient(90deg, rgba(169, 206, 238, 0.38) 50%, transparent 50%),
+    linear-gradient(rgba(169, 206, 238, 0.38) 50%, transparent 50%);
   background-size: 24px 24px;
 }
 
 .motif-starlight-stripes {
-  background-color: #FDFBF2;
+  background-color: #FFFDF8;
   background-image: repeating-linear-gradient(
     90deg,
-    #F2E199 0px,
-    #F2E199 12px,
-    #FDFBF2 12px,
-    #FDFBF2 24px
+    #FCE9A4 0px,
+    #FCE9A4 14px,
+    #FFFDF8 14px,
+    #FFFDF8 28px
   );
 }
 
 .motif-midnight-stars {
-  background-color: #1B3A68;
+  background-color: #6B8BB8;
   background-image:
-    radial-gradient(#F2E199 1.8px, transparent 1.8px),
-    radial-gradient(#6FB8E6 1.2px, transparent 1.2px);
+    radial-gradient(#FCE89D 2px, transparent 2px),
+    radial-gradient(#DCEBFB 1.4px, transparent 1.4px);
   background-size: 26px 26px;
   background-position: 0 0, 13px 13px;
 }
 
 .motif-crescent-polka {
-  background-color: #F2E199;
+  background-color: #FCE9A4;
   background-image:
-    radial-gradient(#ECB44D 3.5px, transparent 3.5px),
-    radial-gradient(#FDFBF2 2.5px, transparent 2.5px);
+    radial-gradient(#F4C95D 3.5px, transparent 3.5px),
+    radial-gradient(#FFFDF8 2.5px, transparent 2.5px);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
 }
 
 .motif-cream-sketch {
-  background-color: #FDFBF2;
-  background-image: radial-gradient(rgba(27, 58, 104, 0.14) 1.3px, transparent 1.3px);
-  background-size: 14px 14px;
+  background-color: #FFFDF8;
+  background-image: radial-gradient(rgba(113, 147, 192, 0.22) 1.8px, transparent 1.8px);
+  background-size: 16px 16px;
 }
 
 /* 3D Flip helpers for interactive envelope */
@@ -109,14 +109,14 @@
   transform: rotateY(180deg);
 }
 
-/* Flat artsy range slider */
+/* Soft plushy range slider (shadow only, no border) */
 input[type='range'].mood-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 12px;
   border-radius: 999px;
   outline: none;
-  border: 2px solid #1B3A68;
+  box-shadow: inset 0 1px 4px rgba(47, 62, 86, 0.14);
 }
 
 input[type='range'].mood-slider::-webkit-slider-thumb {
@@ -125,9 +125,8 @@ input[type='range'].mood-slider::-webkit-slider-thumb {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #F2E199;
-  border: 2.5px solid #191939;
-  box-shadow: 0 2px 0 #191939;
+  background: #FCE89D;
+  box-shadow: 0 3px 8px rgba(47, 62, 86, 0.25);
   cursor: pointer;
   transition: transform 0.15s ease;
 }
@@ -140,8 +139,8 @@ input[type='range'].mood-slider::-moz-range-thumb {
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #F2E199;
-  border: 2.5px solid #191939;
-  box-shadow: 0 2px 0 #191939;
+  background: #FCE89D;
+  border: none;
+  box-shadow: 0 3px 8px rgba(47, 62, 86, 0.25);
   cursor: pointer;
 }

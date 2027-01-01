@@ -54,16 +54,16 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 14 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-[500px] bg-[#FDFBF2] rounded-[28px] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] overflow-hidden"
+        className="w-full max-w-[500px] bg-[#FFFDF8] rounded-[32px] shadow-[0_14px_36px_rgba(90,123,166,0.16)] overflow-hidden"
       >
-        <div className="bg-[#1B3A68] px-6 py-5 flex items-center justify-between border-b-2 border-[#191939]">
+        <div className="bg-[#CFE4F7] px-6 py-5 flex items-center justify-between shadow-[0_4px_12px_rgba(90,123,166,0.12)]">
           <div className="flex items-center gap-3">
             <MoodSticker stickerId={user.avatarSticker} size={42} />
             <div>
-              <h1 className="font-artsy text-xl font-bold text-[#F2E199]">
+              <h1 className="font-artsy text-xl font-bold text-[#2F3E56]">
                 Hai, {user.name}!
               </h1>
-              <p className="text-xs text-[#6FB8E6]">
+              <p className="text-xs text-[#546E91] font-semibold">
                 Sambungkan akunmu dengan pasangan
               </p>
             </div>
@@ -71,7 +71,7 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
           <button
             type="button"
             onClick={onLogout}
-            className="p-2 rounded-xl bg-[#FDFBF2] border-2 border-[#191939] text-[#191939] hover:bg-[#ECB44D] cursor-pointer"
+            className="p-2 rounded-2xl bg-[#FFFDF8] shadow-xs text-[#2F3E56] hover:bg-[#FCE89D] cursor-pointer"
             title="Keluar"
             aria-label="Keluar"
           >
@@ -81,21 +81,21 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
 
         <div className="p-6 space-y-6">
           {/* My Pairing Code */}
-          <div className="rounded-2xl bg-[#F2E199] border-2 border-[#191939] p-4">
-            <p className="text-xs font-bold uppercase tracking-wider text-[#1B3A68] mb-1">
+          <div className="rounded-3xl bg-[#FCE89D] shadow-[0_6px_16px_rgba(223,190,92,0.22)] p-4">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#546E91] mb-1">
               Kode Unik Akunmu
             </p>
-            <p className="text-xs text-[#191939] mb-3">
+            <p className="text-xs text-[#2F3E56] mb-3">
               Bagikan kode ini ke pasanganmu agar dia bisa menyambungkan akunnya denganmu.
             </p>
-            <div className="flex items-center justify-between gap-3 bg-[#FDFBF2] border-2 border-[#191939] rounded-xl px-4 py-3">
-              <span className="font-artsy text-2xl font-bold tracking-widest text-[#191939]">
+            <div className="flex items-center justify-between gap-3 bg-[#FFFDF8] shadow-xs rounded-2xl px-4 py-3">
+              <span className="font-artsy text-2xl font-bold tracking-widest text-[#2F3E56]">
                 {user.pairingCode}
               </span>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="px-3.5 py-2 rounded-lg bg-[#6FB8E6] hover:bg-[#5CA8D8] border-2 border-[#191939] text-[#191939] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+                className="px-3.5 py-2 rounded-xl bg-[#B8D7F4] hover:bg-[#A0C8EE] shadow-xs text-[#2F3E56] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 {copied ? 'Disalin' : 'Salin'}
@@ -116,12 +116,12 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
                 onChange={(e) => setPartnerCode(e.target.value.toUpperCase())}
                 placeholder="Contoh: OUR-7K9P"
                 required
-                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm font-bold tracking-wider uppercase text-[#191939]"
+                className="w-full pl-10 pr-4 py-3 rounded-xl bg-white shadow-[0_2px_8px_rgba(90,123,166,0.12)] focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm font-bold tracking-wider uppercase text-[#2F3E56]"
               />
             </div>
 
             {error && (
-              <p className="text-xs font-bold text-[#191939] bg-[#F2E199] border-2 border-[#191939] rounded-xl px-3.5 py-2.5">
+              <p className="text-xs font-bold text-[#2F3E56] bg-[#FCE89D] shadow-xs rounded-xl px-3.5 py-2.5">
                 {error}
               </p>
             )}
@@ -129,7 +129,7 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3.5 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] disabled:opacity-55 border-2 border-[#191939] text-[#191939] font-bold text-sm shadow-[3px_3px_0px_#191939] flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full py-3.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-55 text-[#2F3E56] font-bold text-sm shadow-[0_4px_12px_rgba(223,190,92,0.35)] flex items-center justify-center gap-2 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               {loading ? 'Menyambungkan...' : 'Sambungkan dengan Pasangan'}
@@ -138,7 +138,7 @@ export const PairingScreen: React.FC<PairingScreenProps> = ({
             <button
               type="button"
               onClick={onSkipForNow}
-              className="w-full py-3 rounded-xl bg-white hover:bg-[#FAF4E1] border-2 border-[#1B3A68] text-[#1B3A68] font-bold text-xs sm:text-sm transition cursor-pointer"
+              className="w-full py-3 rounded-2xl bg-white hover:bg-[#FAF4E1] shadow-[0_2px_8px_rgba(90,123,166,0.12)] text-[#546E91] font-bold text-xs sm:text-sm transition cursor-pointer"
             >
               Masuk Dulu (Sambungkan Nanti)
             </button>

@@ -15,7 +15,7 @@ import { MoodSection } from './components/MoodSection';
 import { NeedsSection } from './components/NeedsSection';
 import { PairingScreen } from './components/PairingScreen';
 import { SettingsModal } from './components/SettingsModal';
-import { computeStickerForMood, MoodSticker } from './components/Stickers';
+import { computeStickerForMood } from './components/Stickers';
 import { StickerCalendarSection } from './components/StickerCalendarSection';
 import {
   formatDateKey,
@@ -230,9 +230,9 @@ export function App() {
   if (authLoading) {
     return (
       <div className="min-h-screen bg-artsy-paper flex items-center justify-center p-6">
-        <div className="bg-[#FDFBF2] border-2 border-[#191939] shadow-[5px_5px_0px_#191939] rounded-2xl px-6 py-4 flex items-center gap-3">
-          <MoodSticker stickerId="sunny-heart" size={34} />
-          <span className="font-artsy text-base font-bold text-[#191939]">
+        <div className="bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.16)] rounded-3xl px-6 py-4 flex items-center gap-3">
+          <img src="/icons/logo.png" alt="OurDays" className="w-10 h-10 object-contain" />
+          <span className="font-artsy text-base font-bold text-[#2F3E56]">
             Menyiapkan ruang OurDays...
           </span>
         </div>
@@ -332,19 +332,19 @@ export function App() {
   return (
     <div className="min-h-screen bg-artsy-paper flex flex-col">
       {/* Responsive Top Header */}
-      <header className="sticky top-0 z-30 bg-[#1B3A68] border-b-2 border-[#191939] text-[#FDFBF2]">
+      <header className="sticky top-0 z-30 bg-[#CFE4F7] shadow-[0_4px_16px_rgba(90,123,166,0.16)] text-[#2F3E56]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <img
               src="/icons/logo.png"
               alt="OurDays"
-              className="w-11 h-11 rounded-full bg-[#FDFBF2] border-2 border-[#191939] object-cover shrink-0"
+              className="w-12 h-12 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(47,62,86,0.16)]"
             />
             <div className="min-w-0">
-              <h1 className="font-artsy text-lg sm:text-xl font-bold text-[#F2E199] leading-tight truncate">
+              <h1 className="font-artsy text-lg sm:text-xl font-bold text-[#2F3E56] leading-tight truncate">
                 Hai, {myNickname}!
               </h1>
-              <p className="text-xs text-[#6FB8E6] truncate font-medium">
+              <p className="text-xs text-[#546E91] truncate font-semibold">
                 {partner
                   ? `OurDays • Bersama ${partner.nickname}`
                   : `OurDays • Kode: ${currentUser.pairingCode}`}
@@ -362,19 +362,19 @@ export function App() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`relative px-3.5 py-2 rounded-xl border-2 text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
+                  className={`relative px-3.5 py-2 rounded-2xl text-xs font-bold flex items-center gap-1.5 transition cursor-pointer ${
                     isActive
-                      ? 'bg-[#F2E199] border-[#191939] text-[#191939] shadow-[2px_2px_0px_#191939]'
-                      : 'bg-[#191939]/40 border-transparent text-[#FDFBF2] hover:bg-[#191939]/70'
+                      ? 'bg-[#FCE89D] text-[#2F3E56] shadow-[0_3px_10px_rgba(223,190,92,0.35)]'
+                      : 'bg-[#FFFDF8]/70 text-[#465C7B] hover:bg-[#FFFDF8] shadow-2xs'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
                   <span>{tab.label}</span>
                   {tab.hasStarBadge && (
-                    <Star className="w-3.5 h-3.5 text-[#ECB44D] fill-[#ECB44D]" />
+                    <Star className="w-3.5 h-3.5 text-[#E5A93B] fill-[#E5A93B]" />
                   )}
                   {tab.badgeCount && tab.badgeCount > 0 ? (
-                    <span className="ml-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#ECB44D] border border-[#191939] text-[#191939] text-[10px] font-extrabold flex items-center justify-center">
+                    <span className="ml-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#F5CD64] shadow-2xs text-[#2F3E56] text-[10px] font-extrabold flex items-center justify-center">
                       {tab.badgeCount}
                     </span>
                   ) : null}
@@ -388,7 +388,7 @@ export function App() {
             <button
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className="p-2.5 rounded-xl bg-[#FDFBF2] hover:bg-[#F2E199] border-2 border-[#191939] text-[#191939] transition cursor-pointer"
+              className="p-2.5 rounded-2xl bg-[#FFFDF8] hover:bg-[#FCE89D] shadow-[0_2px_8px_rgba(90,123,166,0.16)] text-[#2F3E56] transition cursor-pointer"
               title="Settings"
               aria-label="Settings"
             >
@@ -397,7 +397,7 @@ export function App() {
             <button
               type="button"
               onClick={handleLogout}
-              className="p-2.5 rounded-xl bg-[#FDFBF2] hover:bg-[#ECB44D] border-2 border-[#191939] text-[#191939] transition cursor-pointer"
+              className="p-2.5 rounded-2xl bg-[#FFFDF8] hover:bg-[#FCE89D] shadow-[0_2px_8px_rgba(90,123,166,0.16)] text-[#2F3E56] transition cursor-pointer"
               title="Keluar"
               aria-label="Keluar"
             >
@@ -410,19 +410,19 @@ export function App() {
       {/* Main Responsive Content Area */}
       <main className="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24 md:pb-10">
         {!partner && (
-          <div className="mb-6 rounded-2xl bg-[#F2E199] border-2 border-[#191939] shadow-[4px_4px_0px_#191939] p-4 flex flex-wrap items-center justify-between gap-3">
+          <div className="mb-6 rounded-3xl bg-[#FCE89D] shadow-[0_6px_18px_rgba(223,190,92,0.22)] p-4 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-bold text-[#191939]">
+              <p className="text-sm font-bold text-[#2F3E56]">
                 Pasanganmu belum terhubung
               </p>
-              <p className="text-xs text-[#1B3A68]">
-                Bagikan kode <span className="font-extrabold">{currentUser.pairingCode}</span> atau masukkan kode pasanganmu di Settings untuk mulai berkirim perasaan &amp; surat.
+              <p className="text-xs text-[#546E91]">
+                Bagikan kode <span className="font-extrabold text-[#2F3E56]">{currentUser.pairingCode}</span> atau masukkan kode pasanganmu di Settings untuk mulai berkirim perasaan &amp; surat.
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsSettingsOpen(true)}
-              className="px-4 py-2 rounded-xl bg-[#6FB8E6] hover:bg-[#5CA8D8] border-2 border-[#191939] text-[#191939] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
+              className="px-4 py-2 rounded-2xl bg-[#FFFDF8] hover:bg-[#CFE4F7] shadow-[0_3px_10px_rgba(90,123,166,0.16)] text-[#2F3E56] text-xs font-bold flex items-center gap-1.5 cursor-pointer"
             >
               <Link2 className="w-3.5 h-3.5" />
               Sambungkan Pasangan
@@ -480,7 +480,7 @@ export function App() {
       </main>
 
       {/* Mobile Bottom Navigation */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#1B3A68] border-t-2 border-[#191939] px-2 py-2 flex items-center justify-around gap-1">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#CFE4F7] shadow-[0_-4px_16px_rgba(90,123,166,0.18)] px-2 py-2 flex items-center justify-around gap-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -489,19 +489,19 @@ export function App() {
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`relative flex-1 py-2 px-1 rounded-xl flex flex-col items-center gap-1 transition cursor-pointer ${
+              className={`relative flex-1 py-2 px-1 rounded-2xl flex flex-col items-center gap-1 transition cursor-pointer ${
                 isActive
-                  ? 'bg-[#F2E199] text-[#191939] border-2 border-[#191939]'
-                  : 'text-[#FDFBF2] hover:bg-[#191939]/40'
+                  ? 'bg-[#FCE89D] text-[#2F3E56] shadow-[0_3px_10px_rgba(223,190,92,0.35)]'
+                  : 'text-[#465C7B] hover:bg-[#FFFDF8]/60'
               }`}
             >
               <div className="relative">
                 <Icon className="w-5 h-5" />
                 {tab.hasStarBadge && (
-                  <Star className="w-3.5 h-3.5 text-[#ECB44D] fill-[#ECB44D] absolute -top-1.5 -right-2.5" />
+                  <Star className="w-3.5 h-3.5 text-[#E5A93B] fill-[#E5A93B] absolute -top-1.5 -right-2.5" />
                 )}
                 {tab.badgeCount && tab.badgeCount > 0 ? (
-                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#ECB44D] border border-[#191939] text-[#191939] text-[10px] font-extrabold flex items-center justify-center">
+                  <span className="absolute -top-1.5 -right-2.5 min-w-[16px] h-4 px-1 rounded-full bg-[#F5CD64] shadow-2xs text-[#2F3E56] text-[10px] font-extrabold flex items-center justify-center">
                     {tab.badgeCount}
                   </span>
                 ) : null}

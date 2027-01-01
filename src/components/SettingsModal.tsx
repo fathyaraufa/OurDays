@@ -122,7 +122,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-50 bg-[#191939]/60 backdrop-blur-xs flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#2F3E56]/40 backdrop-blur-xs flex items-center justify-center p-4"
           onClick={onClose}
         >
           <motion.div
@@ -130,19 +130,19 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 12 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[440px] max-h-[90vh] overflow-y-auto bg-[#FDFBF2] rounded-[24px] border-2 border-[#191939] shadow-[6px_6px_0px_#191939] p-6 space-y-5"
+            className="w-full max-w-[440px] max-h-[90vh] overflow-y-auto bg-[#FFFDF8] rounded-[30px] shadow-[0_20px_50px_rgba(47,62,86,0.22)] p-6 space-y-5"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[#F2E199] border-2 border-[#191939] flex items-center justify-center">
-                  <Settings className="w-5 h-5 text-[#191939]" />
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#FCE89D] shadow-[0_3px_10px_rgba(223,190,92,0.3)] flex items-center justify-center">
+                  <Settings className="w-5 h-5 text-[#2F3E56]" />
                 </div>
                 <div>
-                  <h2 className="font-artsy text-xl font-bold text-[#191939]">
+                  <h2 className="font-artsy text-xl font-bold text-[#2F3E56]">
                     Settings
                   </h2>
-                  <p className="text-xs text-[#1B3A68]">
+                  <p className="text-xs text-[#546E91] font-medium">
                     Nama panggilan, kode pasangan &amp; keamanan
                   </p>
                 </div>
@@ -150,7 +150,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="p-2 rounded-xl hover:bg-[#F2E199]/60 text-[#191939] cursor-pointer"
+                className="p-2 rounded-2xl bg-[#FAF4E3] hover:bg-[#FCE89D] text-[#2F3E56] shadow-xs cursor-pointer transition"
                 aria-label="Tutup"
               >
                 <X className="w-4 h-4" />
@@ -161,21 +161,21 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {!partner ? (
               <form
                 onSubmit={handlePairSubmit}
-                className="rounded-2xl bg-[#F2E199] border-2 border-[#191939] p-4 space-y-3"
+                className="rounded-3xl bg-[#FCE89D] shadow-[0_6px_16px_rgba(223,190,92,0.22)] p-4 space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-bold uppercase text-[#1B3A68]">
+                    <p className="text-[11px] font-bold uppercase text-[#546E91]">
                       Kode Unik Akunmu
                     </p>
-                    <p className="font-artsy text-lg font-bold text-[#191939]">
+                    <p className="font-artsy text-lg font-bold text-[#2F3E56]">
                       {user.pairingCode}
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyCode}
-                    className="px-3 py-1.5 rounded-lg bg-[#6FB8E6] border-2 border-[#191939] text-[#191939] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                    className="px-3 py-1.5 rounded-xl bg-[#CFE4F7] hover:bg-[#B8D7F4] shadow-xs text-[#2F3E56] text-xs font-bold flex items-center gap-1 cursor-pointer transition"
                   >
                     {copiedCode ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copiedCode ? 'Disalin' : 'Salin'}
@@ -183,25 +183,25 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#191939] mb-1">
+                  <label className="block text-xs font-bold text-[#2F3E56] mb-1">
                     Masukkan Kode Pasangan (jika sudah daftar)
                   </label>
                   <div className="flex gap-2">
                     <div className="relative flex-1">
-                      <Link2 className="w-4 h-4 text-[#1B3A68] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <Link2 className="w-4 h-4 text-[#546E91] absolute left-3 top-1/2 -translate-y-1/2" />
                       <input
                         type="text"
                         value={partnerCodeInput}
                         onChange={(e) => setPartnerCodeInput(e.target.value.toUpperCase())}
                         placeholder="OUR-XXXX"
                         required
-                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-white border-2 border-[#191939] text-xs font-bold uppercase"
+                        className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#FFFDF8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8DBCE6] text-xs font-bold uppercase text-[#2F3E56]"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={pairLoading}
-                      className="px-3.5 py-2 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] disabled:opacity-55 border-2 border-[#191939] text-[#191939] text-xs font-bold cursor-pointer"
+                      className="px-3.5 py-2 rounded-xl bg-[#FFFDF8] hover:bg-[#CFE4F7] disabled:opacity-55 shadow-xs text-[#2F3E56] text-xs font-bold cursor-pointer transition"
                     >
                       {pairLoading ? '...' : 'Sambungkan'}
                     </button>
@@ -209,22 +209,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 {pairError && (
-                  <p className="text-xs font-bold text-[#191939] bg-white border-2 border-[#191939] rounded-xl px-3 py-2">
+                  <p className="text-xs font-bold text-[#2F3E56] bg-[#FFFDF8] shadow-xs rounded-xl px-3 py-2">
                     {pairError}
                   </p>
                 )}
               </form>
             ) : (
-              <div className="rounded-2xl bg-[#6FB8E6]/25 border-2 border-[#1B3A68] px-4 py-3 flex items-center justify-between">
+              <div className="rounded-2xl bg-[#CFE4F7]/65 shadow-[0_4px_12px_rgba(90,123,166,0.12)] px-4 py-3 flex items-center justify-between">
                 <div>
-                  <p className="text-[11px] font-bold uppercase text-[#1B3A68]">
+                  <p className="text-[11px] font-bold uppercase text-[#546E91]">
                     Kode Akunmu
                   </p>
-                  <p className="font-artsy text-base font-bold text-[#191939]">
+                  <p className="font-artsy text-base font-bold text-[#2F3E56]">
                     {user.pairingCode}
                   </p>
                 </div>
-                <span className="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-[#F2E199] border border-[#191939] text-[#191939]">
+                <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-[#FCE89D] shadow-xs text-[#2F3E56]">
                   Terhubung: {partner.nickname}
                 </span>
               </div>
@@ -233,22 +233,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             {/* Section 1: Two-Way Nicknames */}
             <form
               onSubmit={handleSaveNicknames}
-              className="rounded-2xl bg-[#FAF4E1] border-2 border-[#1B3A68] p-4 space-y-3"
+              className="rounded-3xl bg-[#FAF4E3] shadow-[0_4px_14px_rgba(90,123,166,0.1)] p-4 space-y-3"
             >
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-[#1B3A68]" />
-                <h3 className="font-artsy text-base font-bold text-[#191939]">
+                <Users className="w-4 h-4 text-[#546E91]" />
+                <h3 className="font-artsy text-base font-bold text-[#2F3E56]">
                   Nama Panggilan {partner ? '(Berlaku 2 Sisi)' : ''}
                 </h3>
               </div>
               {partner && (
-                <p className="text-[11px] text-[#1B3A68]">
+                <p className="text-[11px] text-[#546E91]">
                   Jika kamu mengubah nama panggilan di sini, di akun {partner.nickname} juga akan ikut berubah.
                 </p>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#1B3A68] mb-1">
+                <label className="block text-xs font-bold text-[#546E91] mb-1">
                   Nama Panggilan Saya
                 </label>
                 <input
@@ -257,13 +257,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={myNickInput}
                   onChange={(e) => setMyNickInput(e.target.value)}
                   required
-                  className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm font-semibold"
+                  className="w-full px-3.5 py-2 rounded-xl bg-[#FFFDF8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8DBCE6] text-sm font-semibold text-[#2F3E56]"
                 />
               </div>
 
               {partner && (
                 <div>
-                  <label className="block text-xs font-bold text-[#1B3A68] mb-1">
+                  <label className="block text-xs font-bold text-[#546E91] mb-1">
                     Nama Panggilan Pasangan
                   </label>
                   <input
@@ -272,14 +272,14 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     value={partnerNickInput}
                     onChange={(e) => setPartnerNickInput(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm font-semibold"
+                    className="w-full px-3.5 py-2 rounded-xl bg-[#FFFDF8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8DBCE6] text-sm font-semibold text-[#2F3E56]"
                   />
                 </div>
               )}
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] border-2 border-[#191939] text-[#191939] font-bold text-xs shadow-[2px_2px_0px_#191939] flex items-center justify-center gap-1.5 cursor-pointer"
+                className="w-full py-2.5 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] text-[#2F3E56] font-bold text-xs shadow-[0_3px_10px_rgba(223,190,92,0.3)] flex items-center justify-center gap-1.5 cursor-pointer transition"
               >
                 {nickSaved ? (
                   <>
@@ -292,17 +292,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             </form>
 
             {/* Section 2: Change / Set Password */}
-            <form onSubmit={handlePasswordSubmit} className="space-y-3 pt-2 border-t-2 border-dashed border-[#1B3A68]/25">
+            <form
+              onSubmit={handlePasswordSubmit}
+              className="rounded-3xl bg-[#FAF4E3]/70 shadow-[0_4px_14px_rgba(90,123,166,0.08)] p-4 space-y-3"
+            >
               <div className="flex items-center gap-2">
-                <KeyRound className="w-4 h-4 text-[#1B3A68]" />
-                <h3 className="font-artsy text-base font-bold text-[#191939]">
+                <KeyRound className="w-4 h-4 text-[#546E91]" />
+                <h3 className="font-artsy text-base font-bold text-[#2F3E56]">
                   Ubah / Atur Password
                 </h3>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block text-xs font-bold text-[#1B3A68] mb-1">
+                  <label className="block text-xs font-bold text-[#546E91] mb-1">
                     Password Baru
                   </label>
                   <input
@@ -311,11 +314,11 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     onChange={(e) => setNewPassword(e.target.value)}
                     required
                     placeholder="Min. 6 karakter"
-                    className="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFDF8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8DBCE6] text-sm text-[#2F3E56]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-bold text-[#1B3A68] mb-1">
+                  <label className="block text-xs font-bold text-[#546E91] mb-1">
                     Konfirmasi
                   </label>
                   <input
@@ -323,26 +326,26 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     required
-                    className="w-full px-3 py-2 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FFFDF8] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#8DBCE6] text-sm text-[#2F3E56]"
                   />
                 </div>
               </div>
 
               {pwError && (
-                <p className="text-xs font-bold text-[#191939] bg-[#F2E199] border-2 border-[#191939] rounded-xl px-3 py-2">
+                <p className="text-xs font-bold text-[#2F3E56] bg-[#FCE89D] shadow-xs rounded-xl px-3 py-2">
                   {pwError}
                 </p>
               )}
 
               {pwSuccess && (
-                <p className="text-xs font-bold text-[#191939] bg-[#6FB8E6]/40 border-2 border-[#191939] rounded-xl px-3 py-2 flex items-center gap-1.5">
+                <p className="text-xs font-bold text-[#2F3E56] bg-[#CFE4F7] shadow-xs rounded-xl px-3 py-2 flex items-center gap-1.5">
                   <CheckCircle2 className="w-4 h-4" /> Password berhasil diperbarui!
                 </p>
               )}
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-[#6FB8E6] hover:bg-[#5CA8D8] border-2 border-[#191939] text-[#191939] font-bold text-xs shadow-[2px_2px_0px_#191939] cursor-pointer"
+                className="w-full py-2.5 rounded-2xl bg-[#CFE4F7] hover:bg-[#B8D7F4] text-[#2F3E56] font-bold text-xs shadow-[0_3px_10px_rgba(90,123,166,0.2)] cursor-pointer transition"
               >
                 Simpan Password Baru
               </button>

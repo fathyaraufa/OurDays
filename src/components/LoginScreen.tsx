@@ -156,38 +156,38 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="w-full max-w-[440px] bg-[#FDFBF2] rounded-[28px] border-2 border-[#1B3A68] shadow-[6px_6px_0px_#1B3A68] overflow-hidden"
+        className="w-full max-w-[440px] bg-[#FFFDF8] rounded-[32px] shadow-[0_14px_36px_rgba(90,123,166,0.16)] overflow-hidden"
       >
-        {/* Flat Artsy Banner */}
-        <div className="bg-[#1B3A68] px-6 py-6 text-center border-b-2 border-[#191939]">
+        {/* Soft Pastel Banner matching the sticker world */}
+        <div className="bg-[#CFE4F7] px-6 py-6 text-center shadow-[0_4px_12px_rgba(90,123,166,0.12)]">
           <div className="flex items-center justify-center mb-2.5">
             <motion.img
               src="/icons/logo.png"
               alt="OurDays Logo"
               animate={{ y: [0, -4, 0] }}
               transition={{ repeat: Infinity, duration: 3.5, ease: 'easeInOut' }}
-              className="w-20 h-20 object-contain rounded-full border-2 border-[#191939] bg-[#FDFBF2] shadow-[3px_3px_0px_#191939]"
+              className="w-24 h-24 object-contain drop-shadow-[0_4px_8px_rgba(47,62,86,0.16)]"
             />
           </div>
 
-          <h1 className="font-artsy text-3xl font-bold text-[#F2E199] tracking-tight">
+          <h1 className="font-artsy text-3xl font-bold text-[#2F3E56] tracking-tight">
             OurDays
           </h1>
-          <p className="text-xs sm:text-sm text-[#6FB8E6] mt-1 font-medium">
+          <p className="text-xs sm:text-sm text-[#546E91] mt-1 font-semibold">
             Ruang perasaan &amp; surat pribadi berdua
           </p>
         </div>
 
         {/* Mode Switcher: Masuk / Daftar Akun */}
         <div className="px-6 pt-5">
-          <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FAF4E1] border-2 border-[#1B3A68]">
+          <div className="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-[#FAF4E3] shadow-inner">
             <button
               type="button"
               onClick={() => switchMode('login')}
               className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-[#6FB8E6] text-[#191939] border-2 border-[#191939]'
-                  : 'text-[#1B3A68] hover:bg-white/60'
+                  ? 'bg-[#B8D7F4] text-[#2F3E56] shadow-[0_3px_8px_rgba(90,123,166,0.2)]'
+                  : 'text-[#5A769A] hover:bg-white/70'
               }`}
             >
               Masuk
@@ -197,8 +197,8 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               onClick={() => switchMode('register')}
               className={`py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                 mode === 'register'
-                  ? 'bg-[#F2E199] text-[#191939] border-2 border-[#191939]'
-                  : 'text-[#1B3A68] hover:bg-white/60'
+                  ? 'bg-[#FCE89D] text-[#2F3E56] shadow-[0_3px_8px_rgba(223,190,92,0.25)]'
+                  : 'text-[#5A769A] hover:bg-white/70'
               }`}
             >
               Daftar Akun
@@ -221,7 +221,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Nama panggilanmu"
                   required
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm text-[#191939]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white shadow-[0_2px_8px_rgba(90,123,166,0.12)] focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm text-[#2F3E56]"
                 />
               </div>
             </div>
@@ -239,7 +239,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Masukkan email kamu"
                 required
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm text-[#191939]"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white shadow-[0_2px_8px_rgba(90,123,166,0.12)] focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm text-[#2F3E56]"
               />
             </div>
           </div>
@@ -256,7 +256,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={mode === 'register' ? 'Minimal 6 karakter' : 'Masukkan password'}
                 required
-                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm text-[#191939]"
+                className="w-full pl-10 pr-11 py-2.5 rounded-xl bg-white shadow-[0_2px_8px_rgba(90,123,166,0.12)] focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm text-[#2F3E56]"
               />
               <button
                 type="button"
@@ -282,14 +282,14 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="Ulangi password"
                   required
-                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border-2 border-[#1B3A68] focus:border-[#ECB44D] focus:outline-none text-sm text-[#191939]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white shadow-[0_2px_8px_rgba(90,123,166,0.12)] focus:ring-2 focus:ring-[#8DBCE6] focus:outline-none text-sm text-[#2F3E56]"
                 />
               </div>
             </div>
           )}
 
           {infoMsg && (
-            <p className="text-xs font-bold text-[#191939] bg-[#6FB8E6]/35 border-2 border-[#191939] rounded-xl px-3.5 py-2.5">
+            <p className="text-xs font-bold text-[#2F3E56] bg-[#CFE4F7] shadow-xs rounded-xl px-3.5 py-2.5">
               {infoMsg}
             </p>
           )}
@@ -298,7 +298,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
             <motion.p
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              className="text-xs font-bold text-[#191939] bg-[#F2E199] border-2 border-[#191939] rounded-xl px-3.5 py-2.5"
+              className="text-xs font-bold text-[#2F3E56] bg-[#FCE89D] shadow-xs rounded-xl px-3.5 py-2.5"
             >
               {error}
             </motion.p>
@@ -307,7 +307,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 rounded-xl bg-[#ECB44D] hover:bg-[#E2A83C] disabled:opacity-55 active:translate-y-0.5 text-[#191939] font-bold text-sm border-2 border-[#191939] shadow-[3px_3px_0px_#191939] transition flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-3 rounded-2xl bg-[#FCE38A] hover:bg-[#F7D76B] disabled:opacity-55 active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_12px_rgba(223,190,92,0.35)] transition flex items-center justify-center gap-2 cursor-pointer"
           >
             {mode === 'login' ? (
               <>
@@ -339,7 +339,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({ onLoginSuccess }) => {
               type="button"
               disabled={loading}
               onClick={handleGoogleLogin}
-              className="w-full py-3 rounded-xl bg-white hover:bg-[#FAF4E1] disabled:opacity-55 active:translate-y-0.5 text-[#191939] font-bold text-sm border-2 border-[#191939] shadow-[3px_3px_0px_#1B3A68] transition flex items-center justify-center gap-2.5 cursor-pointer"
+              className="w-full py-3 rounded-2xl bg-white hover:bg-[#FAF4E1] disabled:opacity-55 active:translate-y-0.5 text-[#2F3E56] font-bold text-sm shadow-[0_4px_12px_rgba(90,123,166,0.14)] transition flex items-center justify-center gap-2.5 cursor-pointer"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
                 <path

@@ -1,5 +1,5 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Send } from 'lucide-react';
 import { MoodScores, PartnerProfile, SentMoodEntry } from '../types';
 import { computeStickerForMood, MoodSticker, STICKER_META } from './Stickers';
@@ -78,6 +78,7 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
   onSendMood,
   justSentMood,
 }) => {
+  const [showStickerTip, setShowStickerTip] = useState(false);
   const previewSticker = computeStickerForMood(draftScores);
   const previewMeta = STICKER_META[previewSticker];
 
@@ -153,7 +154,7 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
 
       {/* My Private Mood Composer */}
       <div className="rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.14)] p-5 sm:p-6">
-        <div className="flex items-center justify-between gap-3 mb-5">
+        <div className="flex items-center justify-between gap-3 mb-4">
           <div>
             <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
               Isi Perasaanmu Hari Ini
@@ -162,13 +163,32 @@ export const MoodSection: React.FC<MoodSectionProps> = ({
               Privat sampai kamu kirim ke {partner.nickname}
             </p>
           </div>
-          <div className={`flex items-center gap-2 px-3 py-1.5 rounded-2xl shadow-xs ${previewMeta.bg}`}>
+          <button
+            type="button"
+            onClick={() => setShowStickerTip((prev) => !prev)}
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-2xl shadow-xs cursor-pointer transition active:scale-95 ${previewMeta.bg}`}
+            aria-label={`Stiker: ${previewMeta.label}`}
+          >
             <MoodSticker stickerId={previewSticker} size={28} />
             <span className="text-[11px] font-bold text-[#2F3E56] hidden sm:inline">
               {previewMeta.label}
             </span>
-          </div>
+          </button>
         </div>
+
+        <AnimatePresence>
+          {showStickerTip && (
+            <motion.div
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -4 }}
+              className={`sm:hidden mb-4 px-3.5 py-2.5 rounded-2xl shadow-xs ${previewMeta.bg}`}
+            >
+              <p className="text-xs font-bold text-[#2F3E56]">{previewMeta.label}</p>
+              <p className="text-[11px] text-[#546E91] mt-0.5">{previewMeta.description}</p>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="space-y-4">
           {INDICATOR_CONFIG.map((item) => {

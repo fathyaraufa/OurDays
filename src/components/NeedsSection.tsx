@@ -56,7 +56,7 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
               : 'bg-[#FFFDF8] text-[#465C7B] shadow-[0_2px_8px_rgba(90,123,166,0.12)] hover:bg-[#FCE89D]/40'
           }`}
         >
-          Aku Lagi Butuh Apa
+          Kamu Lagi Butuh Apa
         </button>
 
         <button
@@ -89,7 +89,7 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
           className="rounded-[28px] bg-[#FFFDF8] shadow-[0_10px_28px_rgba(90,123,166,0.14)] p-5 sm:p-6"
         >
           <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
-            Aku Lagi Butuh Apa...
+            Kamu Lagi Butuh Apa...
           </h3>
           <p className="text-xs sm:text-sm text-[#546E91] mt-1 mb-4">
             Tulis langsung apa yang lagi kamu butuhkan saat ini. Tidak terlihat {partner.nickname} sebelum kamu kirim.
@@ -138,7 +138,7 @@ export const NeedsSection: React.FC<NeedsSectionProps> = ({
               <MoodSticker stickerId={partner.avatarSticker} size={42} />
               <div>
                 <h3 className="font-artsy text-xl font-bold text-[#2F3E56]">
-                  Kata {partner.nickname} dia...
+                  Kata dia...
                 </h3>
                 {partnerLatestNeed && (
                   <p className="text-xs font-semibold text-[#546E91]">
